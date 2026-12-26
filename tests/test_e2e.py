@@ -29,6 +29,7 @@ ROUTES = [
     ("/#/thu-thach/doan-co", "button"),
     ("/#/thu-thach/thu-do", "button"),
     ("/#/thu-thach/ban-do", "svg"),
+    ("/#/thu-thach/duong-bo", "button"),
     ("/#/thu-thach/lat-the", "button"),
     ("/#/bo-suu-tap", "h1"),
     ("/#/co-song-sinh", "h1"),
