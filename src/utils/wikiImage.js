@@ -94,6 +94,45 @@ const OVERRIDES = {
   // "Quesillo" là trang định hướng không ảnh và search('en') trả về món sai
   // (Oaxaca cheese của Mexico). Chuỗi override có thêm bước summary('es').
   'Bánh Quesillo': 'Quesillo nicaragüense',  // Nicaragua (es) — Quesillo_de_Nicaragua.jpg
+  // 8 nước thêm ở v1.8.0: tìm theo tên tiếng Việt ra ảnh sai (vd "Thác Trafalgar"
+  // ra ảnh Nelson Mandela) nên chỉ định thẳng tên bài tiếng Anh.
+  'Vịnh English Harbour': 'English Harbour',
+  "Cầu đá Devil's Bridge": "Devil's Bridge (Antigua and Barbuda)",
+  "Thủ đô Saint John's": "St. John's, Antigua and Barbuda",
+  'Trống thép': 'Steelpan',
+  'Món Fungi': 'Cou-cou',
+  'Dứa đen Antigua': 'Pineapple',
+  'Nước dừa': 'Coconut water',
+  'Hồ Sôi': 'Boiling Lake',
+  'Thác Trafalgar': 'Trafalgar Falls',
+  'Thủ đô Roseau': 'Roseau',
+  'Thuyền độc mộc': 'Dugout canoe',
+  'Súp Callaloo': 'Callaloo',
+  'Bánh Johnnycake': 'Johnnycake',
+  'Công viên điêu khắc dưới nước Molinere': 'Molinere Underwater Sculpture Park',
+  'Đảo Carriacou': 'Carriacou',
+  'Món Oil down': 'Oil down',
+  'Đỉnh Nevis': 'Nevis Peak',
+  'Tàu hỏa ngắm cảnh St. Kitts': 'St. Kitts Scenic Railway',
+  'Lễ hội Carnival Caribe': 'Caribbean Carnival',
+  'Món cá muối': 'Dried and salted cod',
+  'Suối nước nóng Sulphur Springs': 'Sulphur Springs, Saint Lucia',
+  'Thủ đô Castries': 'Castries',
+  'Vịnh Marigot': 'Marigot Bay',
+  'Kèn saxophone': 'Saxophone',
+  'Núi lửa La Soufrière': 'La Soufrière (volcano)',
+  'Quần đảo Tobago Cays': 'Tobago Cays',
+  'Đảo Bequia': 'Port Elizabeth, Saint Vincent and the Grenadines',
+  'Nhạc calypso': 'Calypso music',
+  'Cá chiên': 'Fried fish',
+  'Núi lửa Karthala': 'Mount Karthala',
+  'Thủ đô Moroni': 'Moroni, Comoros',
+  'Thành phố Mutsamudu': 'Mutsamudu',
+  'Tôm hùm sốt vani': 'Lobster',
+  'Đỉnh Pico Cão Grande': 'Pico Cão Grande',
+  'Vườn quốc gia Obô': 'Obo Natural Park',
+  'Thủ đô São Tomé': 'São Tomé',
+  'Món hầm Calulu': 'Calulu',
 }
 
 export async function fetchWikiThumb(term) {
