@@ -5,6 +5,12 @@ Toàn bộ thay đổi đáng chú ý của dự án **Cờ Các Nước** đư�
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.9.0] - 2026-12-26
+
+### Đã thêm
+- Trò **Đoán thủ đô** 🏛️ (`/thu-thach/thu-do`), 2 kiểu chơi: xem nước chọn thủ đô, và xem thủ đô chọn nước. Chọn được theo châu lục; trả lời xong hiện đáp án đầy đủ để bé ghi nhớ.
+- Trò này gồm 178 nước: bỏ các nước mà tên đã lộ đáp án (Singapore, Mexico...) và nơi thủ đô không chính thức hoặc còn tranh chấp.
+
 ## [1.8.1] - 2026-12-26
 
 ### Đã sửa

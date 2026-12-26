@@ -8,8 +8,20 @@ import { shuffle, sample } from '../utils/shuffle.js'
 import { speak, canSpeak } from '../utils/speak.js'
 import { saveResult, loadProgress } from '../utils/score.js'
 import { markQuizCorrect } from '../utils/collection.js'
+import { isCapitalQuizable } from '../utils/capitalQuiz.js'
 
 const TOTAL = 10
+
+// Hai trò dùng chung khung câu hỏi: đoán cờ ('flag') và đoán thủ đô ('capital').
+const KINDS = {
+  flag: { title: 'Thử thách đoán cờ 🎮', unit: 'lá cờ', usable: (c) => c.hasVi },
+  capital: { title: 'Đoán thủ đô 🏛️', unit: 'thủ đô', usable: isCapitalQuizable },
+}
+
+const CAPITAL_MODES = [
+  { id: 'country-capital', icon: '🏛️', title: 'Tìm thủ đô', desc: 'Xem nước → chọn thủ đô' },
+  { id: 'capital-country', icon: '🌍', title: 'Tìm đất nước', desc: 'Xem thủ đô → chọn nước' },
+]
 
 const MODES = [
   { id: 'flag-vi', icon: '🚩', title: 'Đoán tên nước', desc: 'Xem cờ → chọn tên tiếng Việt' },
@@ -18,30 +30,30 @@ const MODES = [
 ]
 
 // Lọc pool theo châu lục đã chọn ('all' = cả thế giới).
-function poolFor(countries, continentKey) {
+function poolFor(countries, continentKey, kind) {
   // Chỉ dùng nước có tên tiếng Việt thật (loại lãnh thổ phụ thuộc & Nam Cực) cho quiz chất lượng.
-  let pool = countries.filter((c) => c.hasVi)
+  let pool = countries.filter(KINDS[kind].usable)
   if (continentKey && continentKey !== 'all') pool = pool.filter((c) => c.continent === continentKey)
   return pool
 }
 
 // Tạo câu hỏi: mỗi câu 1 đáp án đúng + 3 đáp án nhiễu (cùng châu lục đang chơi).
-function buildQuestions(countries, continentKey) {
-  const pool = poolFor(countries, continentKey)
+function buildQuestions(countries, continentKey, kind) {
+  const pool = poolFor(countries, continentKey, kind)
   const total = Math.min(TOTAL, pool.length)
   const answers = sample(pool, total)
   return answers.map((ans) => {
     let distract = pool.filter((c) => c.code !== ans.code)
-    if (distract.length < 3) distract = countries.filter((c) => c.hasVi && c.code !== ans.code)
+    if (distract.length < 3) distract = poolFor(countries, 'all', kind).filter((c) => c.code !== ans.code)
     return { answer: ans, options: shuffle([ans, ...sample(distract, 3)]) }
   })
 }
 
-function ContinentPicker({ continents, counts, total, onPick }) {
+function ContinentPicker({ kind, continents, counts, total, onPick }) {
   const usable = continents.filter((c) => (counts[c.key] || 0) >= 4)
   return html`
     <div class="max-w-2xl mx-auto px-4 py-10 text-center">
-      <h1 class="font-display text-4xl font-extrabold mb-2">Thử thách đoán cờ 🎮</h1>
+      <h1 class="font-display text-4xl font-extrabold mb-2">${KINDS[kind].title}</h1>
       <p class="text-muted mb-8">Chọn khu vực để luyện tập nhé! Bé mới học nên chọn <b>một châu lục</b> cho dễ nhớ.</p>
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
         <button
@@ -51,7 +63,7 @@ function ContinentPicker({ continents, counts, total, onPick }) {
         >
           <div class="text-3xl mb-1" aria-hidden="true">🌍</div>
           <div>Cả thế giới</div>
-          <div class="text-sm font-body font-medium opacity-80">${total} lá cờ</div>
+          <div class="text-sm font-body font-medium opacity-80">${total} ${KINDS[kind].unit}</div>
         </button>
         ${usable.map(
           (c) => html`
@@ -63,7 +75,7 @@ function ContinentPicker({ continents, counts, total, onPick }) {
             >
               <div class="text-3xl mb-1" aria-hidden="true">${c.emoji}</div>
               <div>${c.nameVi}</div>
-              <div class="text-sm font-body font-medium opacity-80">${counts[c.key]} lá cờ</div>
+              <div class="text-sm font-body font-medium opacity-80">${counts[c.key]} ${KINDS[kind].unit}</div>
             </button>
           `
         )}
@@ -72,7 +84,7 @@ function ContinentPicker({ continents, counts, total, onPick }) {
   `
 }
 
-function ModePicker({ regionLabel, onPick, onBack }) {
+function ModePicker({ modes, regionLabel, onPick, onBack }) {
   const progress = loadProgress()
   return html`
     <div class="max-w-2xl mx-auto px-4 py-10 text-center">
@@ -81,8 +93,8 @@ function ModePicker({ regionLabel, onPick, onBack }) {
       </button>
       <h1 class="font-display text-3xl sm:text-4xl font-extrabold mb-1">Khu vực: <span class="text-accent">${regionLabel}</span></h1>
       <p class="text-muted mb-8">Chọn một kiểu chơi nhé!</p>
-      <div class="grid sm:grid-cols-3 gap-4">
-        ${MODES.map(
+      <div class=${`grid gap-4 ${modes.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
+        ${modes.map(
           (m) => html`
             <button
               key=${m.id}
@@ -127,7 +139,7 @@ function FlagThumb({ country }) {
   </div>`
 }
 
-export function QuizPage() {
+export function QuizPage({ kind = 'flag' }) {
   const { countries, continents, loading, error } = useCountries()
   const navigate = useNavigate()
 
@@ -142,12 +154,12 @@ export function QuizPage() {
   const [finished, setFinished] = useState(false)
   const [finalProgress, setFinalProgress] = useState(null)
 
-  // Đếm số nước (có tên tiếng Việt) theo châu lục.
+  // Đếm số nước dùng được trong trò này theo châu lục.
   const counts = useMemo(() => {
     const m = {}
-    for (const c of countries) if (c.hasVi) m[c.continent] = (m[c.continent] || 0) + 1
+    for (const c of countries) if (KINDS[kind].usable(c)) m[c.continent] = (m[c.continent] || 0) + 1
     return m
-  }, [countries])
+  }, [countries, kind])
 
   const regionLabel =
     continent === 'all'
@@ -157,7 +169,7 @@ export function QuizPage() {
   const start = useCallback(
     (m) => {
       setMode(m)
-      setQuestions(buildQuestions(countries, continent))
+      setQuestions(buildQuestions(countries, continent, kind))
       setIdx(0)
       setPicked(null)
       setScore(0)
@@ -165,7 +177,7 @@ export function QuizPage() {
       setBestStreak(0)
       setFinished(false)
     },
-    [countries, continent]
+    [countries, continent, kind]
   )
 
   function resetAll() {
@@ -199,19 +211,20 @@ export function QuizPage() {
         setIdx((i) => i + 1)
         setPicked(null)
       }
-    }, 950)
+    }, kind === 'capital' ? 2000 : 950) // thủ đô: chờ lâu hơn để bé kịp đọc đáp án
   }
 
   if (loading) return html`<${Spinner} />`
   if (error) return html`<${ErrorBox} message=${error} />`
   if (!continent)
     return html`<${ContinentPicker}
+      kind=${kind}
       continents=${continents}
       counts=${counts}
       total=${Object.values(counts).reduce((a, b) => a + b, 0)}
       onPick=${(key) => setContinent(key)}
     />`
-  if (!mode) return html`<${ModePicker} regionLabel=${regionLabel} onPick=${start} onBack=${resetAll} />`
+  if (!mode) return html`<${ModePicker} modes=${kind === 'capital' ? CAPITAL_MODES : MODES} regionLabel=${regionLabel} onPick=${start} onBack=${resetAll} />`
   if (finished)
     return html`<div class="px-4 py-10">
       <${ScoreBoard}
@@ -229,6 +242,15 @@ export function QuizPage() {
   if (!current) return html`<${Spinner} />`
 
   const isFlagQuestion = mode !== 'name-flag'
+  const showsFlag = isFlagQuestion && mode !== 'capital-country'
+  const question = {
+    'flag-vi': 'Đây là cờ của nước nào?',
+    'flag-en': 'Đây là cờ của nước nào? (tiếng Anh)',
+    'country-capital': `Thủ đô của ${current.answer.nameVi} là gì?`,
+    'capital-country': `${current.answer.capital} là thủ đô của nước nào?`,
+  }[mode]
+  const optionLabel = (opt) =>
+    mode === 'flag-en' ? opt.nameEn : mode === 'country-capital' ? opt.capital : opt.nameVi
   const optState = (opt) => {
     if (!picked) return 'idle'
     if (opt.code === current.answer.code) return 'correct'
@@ -249,12 +271,16 @@ export function QuizPage() {
       <div class="bg-surface rounded-card p-6 border border-white/10 mb-6 text-center">
         ${isFlagQuestion
           ? html`
-              <div class="w-56 h-36 mx-auto rounded-flag overflow-hidden border border-white/10 flag-img mb-4">
-                <img src=${current.answer.flagPng2x} alt="Lá cờ cần đoán" class="w-full h-full object-contain" />
-              </div>
-              <p class="font-display text-xl font-bold">
-                ${mode === 'flag-en' ? 'Đây là cờ của nước nào? (tiếng Anh)' : 'Đây là cờ của nước nào?'}
-              </p>
+              ${showsFlag
+                ? html`<div class="w-56 h-36 mx-auto rounded-flag overflow-hidden border border-white/10 flag-img mb-4">
+                    <img
+                      src=${current.answer.flagPng2x}
+                      alt=${kind === 'capital' ? 'Cờ của ' + current.answer.nameVi : 'Lá cờ cần đoán'}
+                      class="w-full h-full object-contain"
+                    />
+                  </div>`
+                : html`<div class="text-5xl mb-3" aria-hidden="true">🏛️</div>`}
+              <p class="font-display text-xl font-bold break-words">${question}</p>
             `
           : html`
               <p class="text-muted text-sm">Đâu là lá cờ của</p>
@@ -270,7 +296,12 @@ export function QuizPage() {
                 state=${optState(opt)}
                 disabled=${!!picked}
                 onClick=${() => choose(opt)}
-              >${mode === 'flag-en' ? opt.nameEn : opt.nameVi}<//>`
+              >${mode === 'capital-country'
+                ? html`<span class="flex items-center gap-3 text-left">
+                    <img src=${opt.flagPng} alt="" class="w-12 h-8 object-contain shrink-0" />
+                    <span>${opt.nameVi}</span>
+                  </span>`
+                : optionLabel(opt)}<//>`
             )}
           </div>`
         : html`<div class="grid grid-cols-2 gap-3">
@@ -293,6 +324,13 @@ export function QuizPage() {
               </button>`
             )}
           </div>`}
+
+      ${picked && kind === 'capital'
+        ? html`<p class="text-center mt-4 font-semibold" role="status">
+            ${picked.code === current.answer.code ? 'Chính xác! 🎉 ' : ''}Thủ đô của ${current.answer.nameVi} là${' '}
+            <span class="text-accent">${current.answer.capital}</span>.
+          </p>`
+        : null}
 
       ${picked && canSpeak && mode === 'flag-en'
         ? html`<div class="text-center mt-4">

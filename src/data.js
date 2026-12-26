@@ -61,6 +61,7 @@ function normalize(raw, viNames, extraMap) {
     nameEn,
     nameVi,
     hasVi,
+    unMember: raw.unMember === true,
     demonym,
     flagEmoji: raw.flag || '🏳️',
     flagPng: `https://flagcdn.com/w320/${lower}.png`,

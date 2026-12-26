@@ -27,6 +27,7 @@ ROUTES = [
     ("/#/quoc-gia/vn", "h1"),
     ("/#/thu-thach", "a[href*='thu-thach/']"),
     ("/#/thu-thach/doan-co", "button"),
+    ("/#/thu-thach/thu-do", "button"),
     ("/#/thu-thach/ban-do", "svg"),
     ("/#/thu-thach/lat-the", "button"),
     ("/#/bo-suu-tap", "h1"),
