@@ -71,6 +71,23 @@ class TestExtraContent(unittest.TestCase):
         self.assertEqual(missing, [], f"thiếu flagDescription: {missing}")
 
 
+class TestUnMembers(unittest.TestCase):
+    def test_all_un_members_have_name_and_content(self):
+        vi, extra = load("countries-vi.json"), load("countries-extra.json")
+        un = [c["cca2"] for c in load("countries.json") if c.get("unMember")]
+        self.assertGreaterEqual(len(un), 190)
+        fields = ("tourism", "culture", "cultureImage", "food", "funFacts", "flagDescription", "flagMeaning")
+        missing = [c for c in un if c not in vi or not all(extra.get(c, {}).get(f) for f in fields)]
+        self.assertEqual(missing, [], f"nước LHQ thiếu tên/nội dung: {missing}")
+
+    def test_subregions_are_translated(self):
+        with open(os.path.join(ROOT, "src", "data.js"), encoding="utf-8") as f:
+            src = f.read()
+        subs = {c["subregion"] for c in load("countries.json") if c.get("subregion")}
+        missing = [s for s in subs if not re.search(rf"^  '?{re.escape(s)}'?:", src, re.M)]
+        self.assertEqual(missing, [], f"khu vực chưa có tên tiếng Việt: {missing}")
+
+
 class TestContinents(unittest.TestCase):
     def test_structure(self):
         conts = load("continents-vi.json")

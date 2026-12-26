@@ -1,5 +1,6 @@
 {
   "VN": {
+    "capital": "Hà Nội",
     "tourism": [
       "Vịnh Hạ Long",
       "Phố cổ Hội An",
@@ -95,6 +96,7 @@
     "flagMeaning": "Vòng tròn đỏ-xanh tượng trưng cho sự cân bằng giữa hai mặt đối lập trong vũ trụ (âm và dương). Bốn nhóm vạch ở các góc tượng trưng cho trời, đất, lửa và nước."
   },
   "CN": {
+    "capital": "Bắc Kinh",
     "tourism": [
       "Vạn Lý Trường Thành",
       "Tử Cấm Thành",
@@ -256,6 +258,7 @@
     "flagMeaning": "13 sọc tượng trưng cho 13 vùng thuộc địa đầu tiên đã lập nên đất nước, còn 50 ngôi sao tượng trưng cho 50 bang ngày nay."
   },
   "GB": {
+    "capital": "Luân Đôn",
     "tourism": [
       "Tháp đồng hồ Big Ben",
       "Cung điện Buckingham",
@@ -325,6 +328,7 @@
     "flagMeaning": "Ba màu đen - đỏ - vàng là màu truyền thống lâu đời của nước Đức, gắn với mong muốn đoàn kết và tự do của người dân. Đây cũng là màu trên quân phục của những người lính từng đấu tranh cho một nước Đức thống nhất."
   },
   "IT": {
+    "capital": "Roma",
     "tourism": [
       "Đấu trường Colosseum",
       "Tháp nghiêng Pisa",
@@ -371,6 +375,7 @@
     "flagMeaning": "Hai màu đỏ và vàng là màu truyền thống của Tây Ban Nha từ rất lâu đời. Quốc huy ở giữa thể hiện các vùng đất xưa hợp lại thành đất nước, cùng hai cây cột tượng trưng cho eo biển nơi tàu thuyền đi ra biển lớn."
   },
   "RU": {
+    "capital": "Moskva",
     "tourism": [
       "Quảng trường Đỏ",
       "Nhà thờ Thánh Basil",
@@ -482,6 +487,7 @@
     "flagMeaning": "Lá phong là biểu tượng quen thuộc của Canada vì cây phong mọc rất nhiều ở đất nước này. Màu đỏ và trắng là hai màu chính thức của Canada."
   },
   "MX": {
+    "capital": "Thành phố Mexico",
     "tourism": [
       "Kim tự tháp Chichen Itza",
       "Bãi biển Cancun",
@@ -573,6 +579,7 @@
     "flagMeaning": "Chữ thập trắng là dấu thánh giá Cơ Đốc giáo lâu đời của Thụy Sĩ. Màu đỏ là màu truyền thống của đất nước, thường gắn với lòng dũng cảm. Khi đổi ngược màu (chữ thập đỏ trên nền trắng) thì thành biểu tượng của Hội Chữ thập đỏ."
   },
   "KH": {
+    "capital": "Phnôm Pênh",
     "tourism": [
       "Đền Angkor Wat",
       "Hoàng cung Phnom Penh",
@@ -594,6 +601,7 @@
     "flagMeaning": "Đền Angkor Wat là ngôi đền cổ nổi tiếng và là niềm tự hào của người Campuchia. Màu xanh dương tượng trưng cho nhà vua (hoàng gia), màu đỏ tượng trưng cho dân tộc, còn màu trắng tượng trưng cho tôn giáo (đạo Phật)."
   },
   "LA": {
+    "capital": "Viêng Chăn",
     "tourism": [
       "Cố đô Luang Prabang",
       "Cánh đồng Chum",
@@ -617,6 +625,7 @@
     "flagMeaning": "Vòng tròn trắng tượng trưng cho mặt trăng tròn soi sáng dòng sông Mê Kông, đồng thời thể hiện sự đoàn kết của người dân Lào. Màu xanh dương tượng trưng cho dòng sông và sự trù phú, còn màu đỏ tượng trưng cho máu của những người đã đấu tranh giành tự do cho đất nước."
   },
   "ZA": {
+    "capital": "Pretoria, Cape Town và Bloemfontein",
     "tourism": [
       "Núi Bàn",
       "Vườn quốc gia Kruger",
@@ -683,6 +692,7 @@
     "flagMeaning": "Màu vàng tượng trưng cho sự đoàn kết, màu lục cho hòa bình và thiên nhiên tươi tốt, màu đỏ cho lòng dũng cảm và quyết tâm. Ngôi sao trắng lớn thể hiện sự thống nhất của tất cả các dân tộc trong nước."
   },
   "MN": {
+    "capital": "Ulaanbaatar",
     "tourism": [
       "Sa mạc Gobi",
       "Thảo nguyên Mông Cổ",
@@ -705,6 +715,7 @@
     "flagMeaning": "Biểu tượng Soyombo màu vàng là dấu hiệu quốc gia của Mông Cổ, gồm hình lửa, mặt trời và mặt trăng. Màu đỏ tượng trưng cho sự phồn vinh và bền vững, còn màu xanh dương là màu của bầu trời rộng lớn mà người Mông Cổ rất yêu quý."
   },
   "TW": {
+    "capital": "Đài Bắc",
     "tourism": [
       "Tòa nhà Đài Bắc 101",
       "Hồ Nhật Nguyệt",
@@ -727,6 +738,7 @@
     "flagMeaning": "Mặt trời trắng mười hai tia tượng trưng cho mười hai tháng và mười hai khoảng giờ truyền thống, ý nói thời gian và sự tiến bộ không ngừng. Ba màu xanh, trắng, đỏ gắn với các lý tưởng dân tộc, dân quyền và dân sinh (gần với tự do, bình đẳng, bác ái)."
   },
   "KP": {
+    "capital": "Bình Nhưỡng",
     "tourism": [
       "Núi Bạch Đầu",
       "Thủ đô Bình Nhưỡng",
@@ -837,6 +849,7 @@
     "flagMeaning": "Màu xanh lá cây tượng trưng cho cây cối và đồng ruộng tươi tốt của đất nước. Hình tròn đỏ tượng trưng cho mặt trời mọc và máu của những người đã hy sinh để giành độc lập."
   },
   "LK": {
+    "capital": "Sri Jayawardenepura Kotte",
     "tourism": [
       "Pháo đài đá Sigiriya",
       "Thành phố cổ Kandy",
@@ -1057,6 +1070,7 @@
     "flagMeaning": "Màu trắng tượng trưng cho hòa bình. Chín hình răng cưa nhắc rằng Qatar là vùng đất thứ chín ký hiệp ước với Anh vào năm 1916. Màu nâu đỏ đặc trưng là màu riêng của Qatar."
   },
   "KW": {
+    "capital": "Thành phố Kuwait",
     "tourism": [
       "Tháp Kuwait",
       "Thủ đô Kuwait City",
@@ -1233,6 +1247,7 @@
     "flagMeaning": "Sọc xanh dương tượng trưng cho bầu trời, còn sọc vàng tượng trưng cho những cánh đồng lúa mì chín vàng của đất nước."
   },
   "PL": {
+    "capital": "Warszawa",
     "tourism": [
       "Lâu đài Wawel",
       "Quảng trường chợ Krakow",
@@ -1255,6 +1270,7 @@
     "flagMeaning": "Trắng và đỏ là hai màu truyền thống lâu đời của Ba Lan. Màu trắng thường gắn với hòa bình, màu đỏ gắn với lòng dũng cảm."
   },
   "CZ": {
+    "capital": "Praha",
     "tourism": [
       "Cầu Charles",
       "Lâu đài Praha",
@@ -1409,6 +1425,7 @@
     "flagMeaning": "Ba màu đen, vàng và đỏ được lấy từ huy hiệu cổ của vùng Brabant với hình con sư tử vàng trên nền đen, móng và lưỡi sư tử màu đỏ."
   },
   "AT": {
+    "capital": "Viên",
     "tourism": [
       "Cung điện Schönbrunn",
       "Dãy núi Alps",
@@ -1431,6 +1448,7 @@
     "flagMeaning": "Theo truyền thuyết, một vị công tước trong trận chiến có áo choàng nhuốm đầy máu đỏ, chỉ còn dải trắng ở chỗ thắt lưng. Hình ảnh đỏ-trắng-đỏ đó trở thành lá cờ tượng trưng cho lòng quả cảm."
   },
   "PT": {
+    "capital": "Lisboa",
     "tourism": [
       "Tháp Belém",
       "Cầu Vasco da Gama",
@@ -1739,6 +1757,7 @@
     "flagMeaning": "Hai màu đỏ và trắng là màu truyền thống lâu đời của dòng họ Grimaldi, gia tộc cai trị Monaco từ rất nhiều thế kỷ trước."
   },
   "VA": {
+    "capital": "Thành Vatican",
     "tourism": [
       "Vương cung thánh đường Thánh Phêrô",
       "Nhà nguyện Sistine",
@@ -2493,6 +2512,7 @@
     "flagMeaning": "Màu vàng tượng trưng cho sự trù phú và ánh nắng, màu xanh dương cho biển và bầu trời, màu đỏ cho lòng dũng cảm. Huy hiệu có chim condor (kền kền Andes) và ngọn núi Chimborazo thể hiện thiên nhiên của Ecuador."
   },
   "BO": {
+    "capital": "Sucre và La Paz",
     "tourism": [
       "Cánh đồng muối Uyuni",
       "Hồ Titicaca",
@@ -2562,6 +2582,7 @@
     "flagMeaning": "Chín sọc tượng trưng cho chín vùng đầu tiên của đất nước. Hình mặt trời vàng là biểu tượng của tự do và độc lập."
   },
   "CU": {
+    "capital": "La Habana",
     "tourism": [
       "Phố cổ Havana",
       "Bãi biển Varadero",
@@ -2654,6 +2675,7 @@
     "flagMeaning": "Màu xanh dương tượng trưng cho tự do, màu đỏ cho máu của những người anh hùng, còn chữ thập trắng tượng trưng cho hòa bình và đức tin. Đây là lá cờ duy nhất trên thế giới có hình cuốn Kinh Thánh ở huy hiệu."
   },
   "GT": {
+    "capital": "Thành phố Guatemala",
     "tourism": [
       "Đền Tikal",
       "Hồ Atitlán",
@@ -2700,6 +2722,7 @@
     "flagMeaning": "Màu xanh dương tượng trưng cho bầu trời và cơ hội, màu trắng cho hòa bình và sự trong sáng, còn màu đỏ cho lòng nhiệt huyết, sự ấm áp của người dân Costa Rica."
   },
   "PA": {
+    "capital": "Thành phố Panama",
     "tourism": [
       "Kênh đào Panama",
       "Phố cổ Panama",
@@ -3015,6 +3038,7 @@
     "flagMeaning": "Chữ thập màu đỏ tượng trưng cho đạo Cơ Đốc, tôn giáo quan trọng của người Tonga. Màu đỏ còn nhắc đến máu mà Chúa Giê-su đã đổ ra, và màu trắng tượng trưng cho sự trong sạch."
   },
   "KI": {
+    "capital": "Nam Tarawa",
     "tourism": [
       "Đảo san hô Tarawa",
       "Đảo Christmas",
@@ -3059,6 +3083,7 @@
     "flagMeaning": "Nền xanh dương tượng trưng cho đại dương Thái Bình Dương. Hình tròn vàng là mặt trăng tròn, được người Palau coi là thời điểm đẹp nhất để đánh cá, gieo trồng và làm lễ hội, nên mặt trăng tượng trưng cho hòa bình, tình yêu thương và sự yên bình."
   },
   "NR": {
+    "capital": "Yaren (không chính thức)",
     "tourism": [
       "Vịnh Anibare",
       "Đầm Buada",
@@ -3081,6 +3106,7 @@
     "flagMeaning": "Nền xanh dương là đại dương Thái Bình Dương, còn sọc vàng tượng trưng cho đường xích đạo. Ngôi sao trắng nằm bên dưới cho thấy đảo nằm phía nam xích đạo, và mười hai cánh sao tượng trưng cho mười hai bộ tộc gốc của Nauru."
   },
   "HK": {
+    "capital": "Không có thủ đô riêng",
     "tourism": [
       "Đỉnh Thái Bình (Victoria Peak)",
       "Cảng Victoria",
@@ -3397,6 +3423,7 @@
     "flagMeaning": "Màu trắng tượng trưng cho hòa bình và sự trong sạch, màu đỏ cho lòng dũng cảm và máu đã đổ để bảo vệ đất nước. Cây thập tự George là một huân chương cao quý được nước Anh trao cho cả đảo Malta vì lòng dũng cảm trong Thế chiến thứ hai."
   },
   "SM": {
+    "capital": "Thành phố San Marino",
     "tourism": [
       "Ba Tháp San Marino",
       "Núi Titano",
@@ -3838,6 +3865,7 @@
     "flagMeaning": "Xanh lá tượng trưng cho những khu rừng rộng lớn, vàng ở giữa là mặt trời và đường xích đạo chạy qua đất nước, còn xanh dương là biển cả."
   },
   "GQ": {
+    "capital": "Ciudad de la Paz",
     "tourism": [
       "Đảo Bioko",
       "Núi lửa Pico Basile",
@@ -3901,6 +3929,7 @@
     "flagMeaning": "Xanh dương là mưa và bầu trời, trắng là hòa bình, xanh lá là đất đai trù phú. Chiếc mũ đen ở giữa là mũ truyền thống của người Basotho, đại diện cho người dân nơi đây."
   },
   "SZ": {
+    "capital": "Mbabane và Lobamba",
     "tourism": [
       "Khu bảo tồn Mlilwane",
       "Thung lũng Ezulwini",
@@ -4172,5 +4201,184 @@
     ],
     "flagDescription": "Cờ Tuvalu có nền xanh dương với cờ Anh nhỏ ở góc trên bên trái, và chín ngôi sao vàng xếp rải bên phải.",
     "flagMeaning": "Nền xanh dương tượng trưng cho Thái Bình Dương. Chín ngôi sao vàng được sắp đặt theo vị trí của chín hòn đảo tạo nên đất nước Tuvalu. Cờ Anh nhỏ cho thấy Tuvalu từng là thuộc địa của Anh và nay vẫn gắn bó với khối Thịnh vượng chung."
+  },
+  "AG": {
+    "tourism": [
+      "Nelson's Dockyard",
+      "Vịnh English Harbour",
+      "Cầu đá Devil's Bridge",
+      "Thủ đô Saint John's"
+    ],
+    "culture": "Người dân Antigua và Barbuda rất mê môn cricket. Mỗi mùa hè, đường phố rộn ràng lễ hội Carnival với trống thép và trang phục rực rỡ.",
+    "cultureImage": "Trống thép",
+    "food": [
+      "Món Fungi",
+      "Dứa đen Antigua",
+      "Quả sa kê nướng",
+      "Nước dừa"
+    ],
+    "funFacts": [
+      "Người dân nơi đây hay khoe rằng đảo có 365 bãi biển — mỗi ngày trong năm một bãi!",
+      "Đảo Barbuda là nhà của một trong những đàn chim cốc biển lớn nhất vùng Caribe. Chim trống có túi cổ đỏ phồng to như quả bóng bay."
+    ],
+    "flagDescription": "Cờ nền đỏ, ở giữa có hình tam giác lớn chúc mũi xuống, chia thành ba dải đen, xanh dương và trắng. Trên dải đen có mặt trời vàng đang mọc.",
+    "flagMeaning": "Mặt trời đang mọc báo hiệu một thời kỳ mới. Màu đen nhắc đến tổ tiên người châu Phi, xanh dương là niềm hi vọng, còn đỏ là sức sống của người dân."
+  },
+  "DM": {
+    "tourism": [
+      "Hồ Sôi",
+      "Thác Trafalgar",
+      "Vườn quốc gia Morne Trois Pitons",
+      "Thủ đô Roseau"
+    ],
+    "culture": "Dominica là quê hương của người Kalinago, những cư dân đầu tiên của vùng Caribe. Họ nổi tiếng khéo tay đan giỏ và đóng thuyền độc mộc.",
+    "cultureImage": "Thuyền độc mộc",
+    "food": [
+      "Súp Callaloo",
+      "Bánh Johnnycake",
+      "Quả sa kê nướng",
+      "Nước dừa"
+    ],
+    "funFacts": [
+      "Dominica có một cái hồ nước nóng sôi sùng sục nhờ sức nóng của núi lửa bên dưới!",
+      "Đừng nhầm với Cộng hòa Dominica nhé: đó là một nước khác, cũng ở vùng Caribe.",
+      "Cá nhà táng sống quanh năm ở vùng biển gần đảo."
+    ],
+    "flagDescription": "Cờ nền xanh lá, có chữ thập ba màu vàng, đen, trắng. Chính giữa là hình tròn đỏ có con vẹt Sisserou, xung quanh là mười ngôi sao xanh lá.",
+    "flagMeaning": "Màu xanh lá là những khu rừng tươi tốt. Mười ngôi sao là mười vùng của đất nước. Vẹt Sisserou là loài chim quý chỉ có ở Dominica. Đây là một trong rất ít lá cờ quốc gia có màu tím!"
+  },
+  "GD": {
+    "tourism": [
+      "Công viên điêu khắc dưới nước Molinere",
+      "Đảo Carriacou",
+      "Thủ đô St. George's"
+    ],
+    "culture": "Grenada được gọi là \"Đảo Gia vị\" vì trồng nhiều nhục đậu khấu, quế và đinh hương. Lễ hội Spicemas đầy âm nhạc và màu sắc.",
+    "cultureImage": "Nhục đậu khấu",
+    "food": [
+      "Món Oil down",
+      "Sô-cô-la",
+      "Súp Callaloo"
+    ],
+    "funFacts": [
+      "Grenada có công viên điêu khắc dưới nước đầu tiên trên thế giới — phải lặn xuống biển mới xem được!",
+      "Trên lá cờ có vẽ một quả nhục đậu khấu, loại gia vị nổi tiếng của đảo."
+    ],
+    "flagDescription": "Cờ có viền đỏ với sáu ngôi sao vàng. Bên trong là bốn hình tam giác vàng và xanh lá, chính giữa có ngôi sao vàng trên hình tròn đỏ. Bên trái có một quả nhục đậu khấu.",
+    "flagMeaning": "Bảy ngôi sao tượng trưng cho các vùng của đất nước. Màu đỏ là lòng dũng cảm và đoàn kết, vàng là mặt trời và sự thông thái, xanh lá là cây cối và ruộng vườn."
+  },
+  "KN": {
+    "tourism": [
+      "Pháo đài Brimstone Hill",
+      "Đỉnh Nevis",
+      "Tàu hỏa ngắm cảnh St. Kitts",
+      "Thủ đô Basseterre"
+    ],
+    "culture": "Người dân Saint Kitts và Nevis đón năm mới bằng lễ hội Sugar Mas, với những vũ công đeo mặt nạ và đội mũ lông công.",
+    "cultureImage": "Lễ hội Carnival Caribe",
+    "food": [
+      "Bánh Johnnycake",
+      "Món cá muối",
+      "Quả sa kê nướng",
+      "Nước dừa"
+    ],
+    "funFacts": [
+      "Đây là quốc gia nhỏ nhất châu Mỹ, gồm hai hòn đảo nằm cạnh nhau.",
+      "Đoàn tàu ngày xưa chở mía đường nay chở du khách đi ngắm cảnh quanh đảo.",
+      "Trên đảo có rất nhiều khỉ đuôi xanh tinh nghịch."
+    ],
+    "flagDescription": "Cờ có dải chéo màu đen viền vàng với hai ngôi sao trắng. Phía trên bên trái màu xanh lá, phía dưới bên phải màu đỏ.",
+    "flagMeaning": "Xanh lá là đất đai màu mỡ, đỏ nhắc đến cuộc đấu tranh giành tự do, vàng là ánh nắng, đen là nguồn gốc châu Phi. Hai ngôi sao tượng trưng cho hi vọng và tự do."
+  },
+  "LC": {
+    "tourism": [
+      "Núi Pitons",
+      "Suối nước nóng Sulphur Springs",
+      "Thủ đô Castries",
+      "Vịnh Marigot"
+    ],
+    "culture": "Người dân Saint Lucia có hai lễ hội hoa vui nhộn là La Rose và La Marguerite, cùng những điệu nhạc jazz bên bờ biển.",
+    "cultureImage": "Kèn saxophone",
+    "food": [
+      "Món cá muối",
+      "Súp Callaloo",
+      "Trà ca cao",
+      "Bánh Johnnycake"
+    ],
+    "funFacts": [
+      "Saint Lucia là một trong rất ít quốc gia được đặt tên theo một người phụ nữ: Thánh Lucia.",
+      "Hai ngọn núi nhọn Pitons mọc thẳng lên từ bờ biển, trông như hai chiếc nón khổng lồ.",
+      "Đất nước nhỏ bé này đã có tới hai người đoạt giải Nobel!"
+    ],
+    "flagDescription": "Cờ nền xanh da trời, ở giữa có tam giác đen viền trắng và một tam giác vàng thấp hơn nằm phía trước.",
+    "flagMeaning": "Các tam giác tượng trưng cho hai ngọn núi Pitons nổi tiếng. Xanh là bầu trời và biển, vàng là ánh nắng, đen và trắng thể hiện mọi người sống hòa thuận bên nhau."
+  },
+  "VC": {
+    "tourism": [
+      "Núi lửa La Soufrière",
+      "Quần đảo Tobago Cays",
+      "Đảo Bequia",
+      "Thủ đô Kingstown"
+    ],
+    "culture": "Người dân nơi đây giỏi đi biển và đóng thuyền. Lễ hội Vincy Mas mùa hè tràn ngập nhạc calypso và trang phục rực rỡ.",
+    "cultureImage": "Nhạc calypso",
+    "food": [
+      "Quả sa kê nướng",
+      "Cá chiên",
+      "Súp Callaloo",
+      "Chuối chiên"
+    ],
+    "funFacts": [
+      "Đất nước này gồm 32 hòn đảo lớn nhỏ.",
+      "Nhiều cảnh trong phim \"Cướp biển vùng Caribe\" được quay ở đây.",
+      "Ở Tobago Cays, em có thể bơi cùng rùa biển!"
+    ],
+    "flagDescription": "Cờ có ba dải dọc xanh dương, vàng, xanh lá; dải vàng ở giữa rộng nhất. Trên dải vàng có ba hình thoi xanh lá xếp thành chữ V.",
+    "flagMeaning": "Chữ V là chữ cái đầu của tên Vincent. Ba hình thoi như ba viên ngọc của vùng biển Caribe. Xanh dương là trời và biển, vàng là cát và ánh nắng, xanh lá là cây cối."
+  },
+  "KM": {
+    "tourism": [
+      "Núi lửa Karthala",
+      "Thủ đô Moroni",
+      "Đảo Mohéli",
+      "Thành phố Mutsamudu"
+    ],
+    "culture": "Văn hóa Comoros pha trộn giữa châu Phi, Ả Rập và Pháp. Phụ nữ thường mặc những tấm vải shiromani nhiều màu sắc.",
+    "cultureImage": "Hoa ngọc lan tây",
+    "food": [
+      "Tôm hùm sốt vani",
+      "Cơm Pilaf",
+      "Cá nướng",
+      "Chuối chiên"
+    ],
+    "funFacts": [
+      "Comoros là nơi trồng nhiều hoa ngọc lan tây nhất thế giới, loài hoa thơm dùng làm nước hoa.",
+      "Vùng biển ở đây có cá vây tay, loài cá cổ xưa mà người ta từng tưởng đã tuyệt chủng cùng thời khủng long!"
+    ],
+    "flagDescription": "Cờ có bốn sọc ngang vàng, trắng, đỏ, xanh dương. Bên trái là tam giác xanh lá có trăng lưỡi liềm và bốn ngôi sao trắng.",
+    "flagMeaning": "Bốn sọc màu và bốn ngôi sao tượng trưng cho bốn hòn đảo của quần đảo Comoros. Màu xanh lá và trăng lưỡi liềm tượng trưng cho đạo Hồi."
+  },
+  "ST": {
+    "tourism": [
+      "Đỉnh Pico Cão Grande",
+      "Vườn quốc gia Obô",
+      "Đảo Rolas",
+      "Thủ đô São Tomé"
+    ],
+    "culture": "Người dân São Tomé và Príncipe nói tiếng Bồ Đào Nha và yêu thích Tchiloli, một loại kịch hóa trang có nhạc và múa.",
+    "cultureImage": "Ca cao",
+    "food": [
+      "Món hầm Calulu",
+      "Cá nướng",
+      "Chuối chiên",
+      "Sô-cô-la"
+    ],
+    "funFacts": [
+      "Nơi đây từng được gọi là \"quần đảo Sô-cô-la\" vì trồng rất nhiều ca cao.",
+      "Đường xích đạo đi ngang qua đảo Rolas, nên em có thể đứng một chân ở nửa Bắc, một chân ở nửa Nam Trái Đất!",
+      "Pico Cão Grande là cột đá núi lửa cao vút, nhọn như chiếc kim khổng lồ giữa rừng."
+    ],
+    "flagDescription": "Cờ có ba sọc ngang xanh lá, vàng, xanh lá; sọc vàng rộng hơn. Bên trái là tam giác đỏ, trên sọc vàng có hai ngôi sao đen.",
+    "flagMeaning": "Hai ngôi sao đen tượng trưng cho hai hòn đảo chính là São Tomé và Príncipe. Tam giác đỏ thể hiện sự bình đẳng. Xanh lá, vàng và đỏ là những màu chung của nhiều nước châu Phi."
   }
 }

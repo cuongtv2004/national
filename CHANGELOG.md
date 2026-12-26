@@ -5,6 +5,19 @@ Toàn bộ thay đổi đáng chú ý của dự án **Cờ Các Nước** đư�
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.8.0] - 2026-12-26
+
+### Đã thêm
+- 8 quốc gia có đủ tên tiếng Việt và nội dung: **Antigua và Barbuda, Comoros, Dominica, Grenada, Saint Kitts và Nevis, Saint Lucia, São Tomé và Príncipe, Saint Vincent và Grenadines**. Các nước này nay có trong trò chơi và bộ sưu tập (190 → 198).
+- Test kiểm tra mọi nước thành viên Liên Hợp Quốc đều có tên tiếng Việt và nội dung.
+
+### Đã đổi
+- Tên thủ đô hiển thị theo tiếng Việt khi có tên quen dùng (Hà Nội, Bắc Kinh, Luân Đôn, Moskva...).
+- Tên khu vực hiển thị bằng tiếng Việt (Đông Nam Á, Tây Phi, Vùng Caribe...).
+
+### Đã sửa
+- Thủ đô chưa đúng hoặc chưa đủ: Sri Lanka, Eswatini, Bolivia, Nam Phi, Nauru, Hồng Kông; Guinea Xích Đạo cập nhật sang Ciudad de la Paz (đổi từ 1/2026).
+
 ## [1.7.3] - 2026-12-26
 
 ### Đã sửa

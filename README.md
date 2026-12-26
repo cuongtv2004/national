@@ -110,4 +110,6 @@ Xem [CHANGELOG.md](CHANGELOG.md) để biết các phiên bản và thay đổi.
 - Tên tiếng Việt: thêm vào `data/countries-vi.json` (`"mã ISO": "Tên"`).
 - Du lịch/văn hóa/ẩm thực/sự thật: thêm vào `data/countries-extra.json`.
 
-Hiện đã có ~190 tên tiếng Việt và nội dung chi tiết cho 29 quốc gia phổ biến — có thể bổ sung dần.
+- Tên thủ đô tiếng Việt: thêm trường `"capital"` cho nước đó trong `data/countries-extra.json` (chỉ cần khi khác tên trong `countries.json`).
+
+Hiện đã có tên tiếng Việt và nội dung chi tiết cho 198 quốc gia và vùng lãnh thổ, gồm đủ các nước thành viên Liên Hợp Quốc.
