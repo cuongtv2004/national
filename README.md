@@ -68,6 +68,7 @@ national/
 │   ├── countries.json          # dữ liệu quốc gia (mledoze)
 │   ├── countries-vi.json       # tên tiếng Việt
 │   ├── countries-extra.json    # du lịch/văn hóa/ẩm thực/sự thật/ý nghĩa cờ
+│   ├── images.json             # ảnh đã duyệt cho từng từ khóa du lịch/ẩm thực/văn hóa
 │   ├── continents-vi.json      # châu lục (tên, màu, emoji)
 │   ├── twin-flags.json         # các cặp cờ song sinh
 │   └── countries-110m.json     # bản đồ thế giới (TopoJSON)
@@ -110,6 +111,7 @@ Xem [CHANGELOG.md](CHANGELOG.md) để biết các phiên bản và thay đổi.
 - Tên tiếng Việt: thêm vào `data/countries-vi.json` (`"mã ISO": "Tên"`).
 - Du lịch/văn hóa/ẩm thực/sự thật: thêm vào `data/countries-extra.json`.
 
+- Ảnh: thêm từ khóa mới vào `data/images.json` (`"từ khóa": "URL ảnh trên wikimedia.org"`) sau khi xem ảnh có đúng không. Nếu chưa thêm, site sẽ tự tìm trên Wikipedia và có thể ra ảnh sai.
 - Tên thủ đô tiếng Việt: thêm trường `"capital"` cho nước đó trong `data/countries-extra.json` (chỉ cần khi khác tên trong `countries.json`).
 
 Hiện đã có tên tiếng Việt và nội dung chi tiết cho 198 quốc gia và vùng lãnh thổ, gồm đủ các nước thành viên Liên Hợp Quốc.

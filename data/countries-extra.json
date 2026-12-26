@@ -11,7 +11,7 @@
     "cultureImage": "Áo dài",
     "food": [
       "Phở",
-      "Bánh mì",
+      "Bánh mì Việt Nam",
       "Bún chả",
       "Nem rán",
       "Cơm tấm"
@@ -1900,7 +1900,6 @@
     "cultureImage": "Sa mạc Sahara",
     "food": [
       "Couscous",
-      "Couscous",
       "Bánh mì",
       "Trà"
     ],
@@ -2209,7 +2208,6 @@
     "food": [
       "Seswaa",
       "Pap",
-      "Seswaa",
       "Thịt bò"
     ],
     "funFacts": [
@@ -2868,7 +2866,7 @@
       "Vịnh Carlisle"
     ],
     "culture": "Người Barbados yêu nhạc Calypso và tổ chức lễ hội mùa thu hoạch mía đường Crop Over vui nhộn.",
-    "cultureImage": "Lễ hội Crop Over",
+    "cultureImage": "Nhạc calypso",
     "food": [
       "Cá chuồn Flying fish",
       "Món Cou-cou",
@@ -3657,7 +3655,6 @@
   "SS": {
     "tourism": [
       "Sông Nin Trắng",
-      "Sông Nin Trắng",
       "Vườn quốc gia Bandingilo",
       "Thác Fula"
     ],
@@ -3826,7 +3823,6 @@
     "tourism": [
       "Vườn quốc gia Odzala",
       "Sông Congo",
-      "Sông Congo",
       "Rừng nhiệt đới"
     ],
     "culture": "Cộng hòa Congo có khu rừng mưa rộng lớn với khỉ đột và rất nhiều loài chim.",
@@ -3975,8 +3971,7 @@
     "tourism": [
       "Sông Gambia",
       "Khu bảo tồn Abuko",
-      "Đảo Kunta Kinteh",
-      "Sông Gambia"
+      "Đảo Kunta Kinteh"
     ],
     "culture": "Gambia là thiên đường ngắm chim với hàng trăm loài chim đủ màu sắc rực rỡ.",
     "cultureImage": "Chim",
@@ -3995,7 +3990,7 @@
   "GN": {
     "tourism": [
       "Cao nguyên Fouta Djallon",
-      "Thác Soumba",
+      "Thác Kilissi (Kindia)",
       "Núi Nimba",
       "Sông Niger"
     ],

@@ -28,6 +28,7 @@ export function ImageCard({ term, label, emoji = '✨' }) {
               src=${src}
               alt=${label}
               loading="lazy"
+              onError=${() => setSrc(null)}
               class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />`
           : html`<span class="text-5xl opacity-70" aria-hidden="true">${emoji}</span>`}
