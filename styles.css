@@ -57,10 +57,10 @@ h1, h2, h3, .font-display { font-family: "Baloo 2", cursive; }
   }
 }
 
-/* Flag images keep correct aspect & never squash */
+/* Khung cờ 3:2; ảnh cờ hiện trọn vẹn bên trong, không cắt, không méo */
 .flag-img {
   aspect-ratio: 3 / 2;
-  object-fit: cover;
+  object-fit: contain;
   background: var(--surface-2);
 }
 

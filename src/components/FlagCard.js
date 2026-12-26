@@ -22,7 +22,7 @@ export function FlagCard({ country }) {
               alt=${'Cờ của ' + country.nameVi}
               loading="lazy"
               onError=${() => setBroken(true)}
-              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
             />`}
       </div>
       <div class="p-3">

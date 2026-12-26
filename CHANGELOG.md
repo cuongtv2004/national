@@ -5,6 +5,12 @@ Toàn bộ thay đổi đáng chú ý của dự án **Cờ Các Nước** đư�
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.7.3] - 2026-12-26
+
+### Đã sửa
+- Trò **Lật thẻ ghi nhớ**: lật nhanh thẻ thứ ba ngay sau khi ghép đúng một cặp làm thẻ đó bị kẹt, không thể hoàn thành ván. Bấm "Ván mới" khi đang xử lý cặp thẻ cũng không còn ảnh hưởng tới ván sau.
+- Lá cờ hiển thị trọn vẹn ở mọi trang, không còn bị cắt rìa với các cờ khác tỉ lệ 3:2 (Nepal, Monaco, Thụy Sĩ, Qatar...).
+
 ## [1.7.2] - 2026-06-21
 
 ### Đã sửa

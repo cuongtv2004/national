@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { html } from '../html.js'
 import { useCountries } from '../context.js'
@@ -25,13 +25,17 @@ export function MemoryPage() {
   const [open, setOpen] = useState([]) // chỉ số thẻ đang lật (tối đa 2)
   const [lock, setLock] = useState(false)
   const [moves, setMoves] = useState(0)
+  const timer = useRef(null) // hẹn giờ xử lý cặp thẻ vừa lật
 
   const newGame = useCallback(() => {
+    clearTimeout(timer.current) // ván cũ không được tác động lên bộ thẻ mới
     setCards(makeDeck(countries))
     setOpen([])
     setLock(false)
     setMoves(0)
   }, [countries])
+
+  useEffect(() => () => clearTimeout(timer.current), [])
 
   useEffect(() => {
     if (countries.length && !cards.length) newGame()
@@ -55,19 +59,20 @@ export function MemoryPage() {
 
     if (nextOpen.length === 2) {
       setMoves((m) => m + 1)
+      setLock(true) // khóa đến khi xử lý xong cặp này, tránh thẻ thứ 3 bị kẹt
       const [a, b] = nextOpen
       const ca = nextCards[a]
       const cb = nextCards[b]
       if (ca.code === cb.code && ca.type !== cb.type) {
         // khớp
         markQuizCorrect(ca.code)
-        setTimeout(() => {
+        timer.current = setTimeout(() => {
           setCards((cur) => cur.map((x, j) => (j === a || j === b ? { ...x, matched: true } : x)))
           setOpen([])
+          setLock(false)
         }, 450)
       } else {
-        setLock(true)
-        setTimeout(() => {
+        timer.current = setTimeout(() => {
           setCards((cur) => cur.map((x, j) => (j === a || j === b ? { ...x, flipped: false } : x)))
           setOpen([])
           setLock(false)
@@ -114,7 +119,7 @@ export function MemoryPage() {
           >
             ${show
               ? c.type === 'flag'
-                ? html`<img src=${c.country.flagPng} alt="" class="w-full h-full object-cover rounded" />`
+                ? html`<img src=${c.country.flagPng} alt="" class="w-full h-full object-contain rounded" />`
                 : html`<span class="font-display font-bold text-sm leading-tight text-center">${c.country.nameVi}</span>`
               : html`<span class="text-3xl opacity-60" aria-hidden="true">🌐</span>`}
           </button>`

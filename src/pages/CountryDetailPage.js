@@ -87,7 +87,7 @@ export function CountryDetailPage() {
                 src=${country.flagPng2x}
                 alt=${'Cờ của ' + country.nameVi}
                 onError=${() => setBroken(true)}
-                class="w-full h-full object-cover"
+                class="w-full h-full object-contain"
               />`}
         </div>
 

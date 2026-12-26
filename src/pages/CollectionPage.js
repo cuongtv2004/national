@@ -78,7 +78,7 @@ export function CollectionPage() {
                     alt=${c.nameVi}
                     loading="lazy"
                     class=${got ? '' : 'grayscale opacity-30'}
-                    style="width:100%;height:100%;object-fit:cover"
+                    style="width:100%;height:100%;object-fit:contain"
                   />
                   ${got
                     ? html`<span class="absolute top-0.5 right-0.5 text-xs bg-accent text-ground rounded-full w-4 h-4 flex items-center justify-center font-bold">✓</span>`

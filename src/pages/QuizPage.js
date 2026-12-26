@@ -123,7 +123,7 @@ function OptionButton({ children, state, onClick, disabled }) {
 
 function FlagThumb({ country }) {
   return html`<div class="flag-img w-full rounded-flag overflow-hidden border border-white/10">
-    <img src=${country.flagPng} alt="lá cờ lựa chọn" class="w-full h-full object-cover" loading="lazy" />
+    <img src=${country.flagPng} alt="lá cờ lựa chọn" class="w-full h-full object-contain" loading="lazy" />
   </div>`
 }
 
@@ -250,7 +250,7 @@ export function QuizPage() {
         ${isFlagQuestion
           ? html`
               <div class="w-56 h-36 mx-auto rounded-flag overflow-hidden border border-white/10 flag-img mb-4">
-                <img src=${current.answer.flagPng2x} alt="Lá cờ cần đoán" class="w-full h-full object-cover" />
+                <img src=${current.answer.flagPng2x} alt="Lá cờ cần đoán" class="w-full h-full object-contain" />
               </div>
               <p class="font-display text-xl font-bold">
                 ${mode === 'flag-en' ? 'Đây là cờ của nước nào? (tiếng Anh)' : 'Đây là cờ của nước nào?'}
