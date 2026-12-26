@@ -10,7 +10,18 @@
 //      nên tên đã có ảnh không phát sinh thêm request. Giảm rủi ro khớp nhầm thực
 //      thể: ưu tiên tên bài tin cậy (override), rồi tên rút gọn; ngôn ngữ vi→en.
 
+// Trước chuỗi trên, luôn dùng ảnh đã được duyệt bằng mắt trong data/images.json.
+// Chuỗi tự tìm chỉ còn dành cho từ khóa mới chưa có trong file đó.
+
 const mem = new Map()
+
+let _curated = null
+function loadCurated() {
+  _curated ??= fetch(new URL('../../data/images.json', import.meta.url))
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+  return _curated
+}
 
 async function fetchJSON(url) {
   const res = await fetch(url)
@@ -138,6 +149,12 @@ const OVERRIDES = {
 export async function fetchWikiThumb(term) {
   if (!term) return null
   if (mem.has(term)) return mem.get(term)
+
+  const curated = (await loadCurated())[term]
+  if (curated) {
+    mem.set(term, curated)
+    return curated
+  }
 
   const cacheKey = 'wikithumb:' + term
   try {

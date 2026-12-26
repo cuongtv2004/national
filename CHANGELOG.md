@@ -5,6 +5,17 @@ Toàn bộ thay đổi đáng chú ý của dự án **Cờ Các Nước** đư�
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.8.1] - 2026-12-26
+
+### Đã sửa
+- Rà bằng mắt ảnh của toàn bộ 1384 từ khóa Du lịch / Ẩm thực / Văn hóa và thay các ảnh sai: bản đồ, lá cờ, logo hoặc nhầm hẳn chủ đề (vd "Lâu đài Mir" ra trạm vũ trụ Mir, "Đảo Margarita" ra ly cocktail, "Nhà đất" ra bảng chứng khoán).
+- Bỏ các mục du lịch / món ăn bị lặp ở Libya, Botswana, Nam Sudan, Cộng hòa Congo, Gambia.
+- Guinea: "Thác Soumba" đổi thành "Thác Kilissi (Kindia)"; Barbados: ảnh văn hóa đổi sang "Nhạc calypso" vì không có ảnh đúng.
+
+### Đã đổi
+- Ảnh đã duyệt lưu trong `data/images.json` và được dùng trước; việc tự tìm trên Wikipedia chỉ còn cho từ khóa mới. Ảnh tải ở cỡ 500px thay vì ảnh gốc nên trang chi tiết nhẹ hơn.
+- Ảnh tải lỗi sẽ hiện emoji thay vì khung ảnh vỡ.
+
 ## [1.8.0] - 2026-12-26
 
 ### Đã thêm

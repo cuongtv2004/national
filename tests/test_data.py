@@ -88,6 +88,23 @@ class TestUnMembers(unittest.TestCase):
         self.assertEqual(missing, [], f"khu vực chưa có tên tiếng Việt: {missing}")
 
 
+class TestImages(unittest.TestCase):
+    def test_every_term_has_reviewed_image(self):
+        images = load("images.json")
+        terms = set()
+        for o in load("countries-extra.json").values():
+            terms.update(o["tourism"] + o["food"] + [o["cultureImage"]])
+        missing = sorted(terms - set(images))
+        self.assertEqual(missing, [], f"từ khóa chưa có ảnh đã duyệt: {missing}")
+        bad = [t for t, u in images.items() if not re.match(r"https://(upload|thumb)\.wikimedia\.org/", u)]
+        self.assertEqual(bad[:5], [], f"URL ảnh lạ: {bad[:5]}")
+
+    def test_no_duplicate_items(self):
+        dup = [c for c, o in load("countries-extra.json").items()
+               for k in ("tourism", "food") if len(set(o[k])) != len(o[k])]
+        self.assertEqual(dup, [], f"mục bị lặp: {dup}")
+
+
 class TestContinents(unittest.TestCase):
     def test_structure(self):
         conts = load("continents-vi.json")
