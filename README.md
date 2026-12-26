@@ -7,7 +7,7 @@ Trang web vui nhộn giúp các bạn nhỏ (6–12 tuổi) **khám phá và h�
 - 🏠 **Trang chủ**: hiệu ứng "mưa cờ", lá cờ bí ẩn mỗi ngày, cờ nổi bật, lưới châu lục.
 - 🗺️ **Bản đồ thế giới**: tô màu theo châu lục, chạm xem tên nước. Có nút chuyển sang **🌐 Quả địa cầu 3D** xoay được bằng tay (kéo để xoay, chạm để chọn nước).
 - 🔍 **Khám phá**: xem 250 lá cờ, tìm kiếm (gõ không dấu vẫn ra), lọc theo châu lục.
-- 📄 **Chi tiết quốc gia**: cờ lớn, tên Việt / Anh / tên người (Vietnamese) kèm nút 🔊 **phát âm tiếng Anh**; thủ đô – châu lục – diện tích; **🎨 Ý nghĩa lá cờ**; và các mục **Du lịch / Văn hóa / Ẩm thực / Bạn có biết không?** (kèm ảnh minh họa).
+- 📄 **Chi tiết quốc gia**: cờ lớn, tên Việt / Anh / tên người (Vietnamese) kèm nút 🔊 **phát âm tiếng Anh**; thủ đô – châu lục – diện tích – ngôn ngữ – tiền tệ; **🧭 Nước láng giềng** (bấm để sang thăm); **🎨 Ý nghĩa lá cờ**; và các mục **Du lịch / Văn hóa / Ẩm thực / Bạn có biết không?** (kèm ảnh minh họa).
 - 🎮 **Trò chơi** (trang tổng hợp):
   - 🚩 **Đoán cờ** — 3 kiểu: cờ→tên Việt, tên→cờ, cờ→tên **tiếng Anh** (đọc to đáp án); chọn được **theo châu lục**.
   - 🏛️ **Đoán thủ đô** — 2 kiểu: nước→thủ đô, thủ đô→nước; chọn được theo châu lục.
@@ -71,6 +71,7 @@ national/
 │   ├── countries-vi.json       # tên tiếng Việt
 │   ├── countries-extra.json    # du lịch/văn hóa/ẩm thực/sự thật/ý nghĩa cờ
 │   ├── images.json             # ảnh đã duyệt cho từng từ khóa du lịch/ẩm thực/văn hóa
+│   ├── details-vi.json         # tên tiếng Việt của ngôn ngữ, tiền tệ + chỗ sửa dữ liệu gốc
 │   ├── continents-vi.json      # châu lục (tên, màu, emoji)
 │   ├── twin-flags.json         # các cặp cờ song sinh
 │   └── countries-110m.json     # bản đồ thế giới (TopoJSON)

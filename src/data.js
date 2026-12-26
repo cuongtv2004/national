@@ -45,7 +45,28 @@ function pickCapital(country, extra) {
   return 'Chưa rõ'
 }
 
-function normalize(raw, viNames, extraMap) {
+// Ngôn ngữ của người dân bản địa xếp trước ngôn ngữ dùng chung nhiều nước.
+const SHARED_LANGS = ['ara', 'rus', 'eng', 'fra', 'por', 'spa']
+
+function pickLanguages(raw, details) {
+  const codes =
+    details.languagesOf[raw.cca2] ||
+    Object.keys(raw.languages || {}).sort((a, b) => SHARED_LANGS.indexOf(a) - SHARED_LANGS.indexOf(b))
+  return [...new Set(codes.map((c) => details.languages[c] || raw.languages?.[c]).filter(Boolean))]
+}
+
+function pickCurrencies(raw, details) {
+  const codes = details.currenciesOf[raw.cca2] || Object.keys(raw.currencies || {})
+  return codes
+    .map((c) => {
+      const symbol = raw.currencies?.[c]?.symbol || (c === 'EUR' ? '€' : c === 'USD' || c === 'AUD' ? '$' : '')
+      // Chỉ hiện ký hiệu tiền tệ quen thuộc ($, €, ₫, ¥...), bỏ chữ viết tắt.
+      return { name: details.currencies[c] || raw.currencies?.[c]?.name, symbol: /^\p{Sc}$/u.test(symbol) ? symbol : '' }
+    })
+    .filter((c) => c.name)
+}
+
+function normalize(raw, viNames, extraMap, details) {
   const code = raw.cca2
   const nameEn = raw?.name?.common || code
   const hasVi = !!viNames[code] // có tên tiếng Việt thật (nước "học chính", không phải lãnh thổ phụ thuộc)
@@ -69,6 +90,9 @@ function normalize(raw, viNames, extraMap) {
     continent: raw.region || 'Khác',
     subregion: SUBREGION_VI[raw.subregion] || raw.subregion || '',
     capital: pickCapital(raw, extra),
+    languages: pickLanguages(raw, details),
+    currencies: pickCurrencies(raw, details),
+    landlocked: raw.landlocked === true,
     area: typeof raw.area === 'number' ? raw.area : null,
     // nội dung phong phú (có thể null)
     tourism: extra?.tourism || null,
@@ -89,19 +113,24 @@ let _cache = null
 export async function loadCountries() {
   if (_cache) return _cache
 
-  const [rawList, viNames, extraMap, continents] = await Promise.all([
+  const [rawList, viNames, extraMap, continents, details] = await Promise.all([
     fetchJSON('countries.json'),
     fetchJSON('countries-vi.json'),
     fetchJSON('countries-extra.json'),
     fetchJSON('continents-vi.json'),
+    fetchJSON('details-vi.json'),
   ])
 
   const continentVi = Object.fromEntries(continents.map((c) => [c.key, c]))
 
+  const cca2Of = Object.fromEntries(rawList.map((c) => [c.cca3, c.cca2]))
+
   const countries = rawList
     .filter((c) => c.cca2) // bỏ entry thiếu mã
     .map((c) => {
-      const n = normalize(c, viNames, extraMap)
+      const n = normalize(c, viNames, extraMap, details)
+      // Láng giềng trên đất liền (mã cca2), chỉ giữ nơi có tên tiếng Việt.
+      n.neighbors = (details.bordersOf[c.cca2] || c.borders || []).map((b) => cca2Of[b]).filter((b) => viNames[b])
       n.continentVi = continentVi[n.continent]?.nameVi || n.continent
       return n
     })

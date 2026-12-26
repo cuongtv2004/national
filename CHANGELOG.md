@@ -5,6 +5,16 @@ Toàn bộ thay đổi đáng chú ý của dự án **Cờ Các Nước** đư�
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.11.0] - 2026-12-27
+
+### Đã thêm
+- Trang chi tiết có thêm **Ngôn ngữ**, **Tiền tệ** (kèm ký hiệu như ₫, €, ¥) và **Nước láng giềng** 🧭: bấm vào lá cờ để "sang thăm" nước bên cạnh; nước không giáp biển có ghi chú riêng.
+- `data/details-vi.json`: tên tiếng Việt của ngôn ngữ và tiền tệ, cùng các chỗ sửa dữ liệu gốc. Thêm 2 test.
+
+### Đã sửa
+- Dữ liệu gốc lỗi thời: Bulgaria dùng euro (từ 1/2026), Cuba bỏ peso chuyển đổi, Zimbabwe dùng ZiG, Sri Lanka không có láng giềng trên đất liền...
+- Ảnh cờ lỗi ở một nước không còn làm nước xem sau đó cũng hiện emoji.
+
 ## [1.10.0] - 2026-12-27
 
 ### Đã thêm

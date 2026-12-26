@@ -105,6 +105,27 @@ class TestImages(unittest.TestCase):
         self.assertEqual(dup, [], f"mục bị lặp: {dup}")
 
 
+class TestDetails(unittest.TestCase):
+    def setUp(self):
+        self.d = load("details-vi.json")
+        self.wc = {c["cca2"]: c for c in load("countries.json")}
+        self.vi = load("countries-vi.json")
+
+    def test_languages_and_currencies_are_translated(self):
+        for key in ("languages", "currencies"):
+            for code in self.vi:
+                used = self.d[f"{key}Of"].get(code) or list(self.wc[code][key])
+                self.assertTrue(used, f"{code} thiếu {key}")
+                missing = [x for x in used if x not in self.d[key]]
+                self.assertEqual(missing, [], f"{code}: {key} chưa có tên tiếng Việt")
+
+    def test_borders_are_symmetric(self):
+        cca3 = {c["cca3"]: c["cca2"] for c in self.wc.values()}
+        borders = {k: {cca3[b] for b in self.d["bordersOf"].get(k, c["borders"])} for k, c in self.wc.items()}
+        bad = [(a, b) for a in borders for b in borders[a] if a not in borders[b]]
+        self.assertEqual(bad, [], f"láng giềng một chiều: {bad}")
+
+
 class TestContinents(unittest.TestCase):
     def test_structure(self):
         conts = load("continents-vi.json")
