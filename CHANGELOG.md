@@ -5,6 +5,12 @@ Toàn bộ thay đổi đáng chú ý của dự án **Cờ Các Nước** đư�
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.12.0] - 2026-12-27
+
+### Đã thêm
+- Trò **Đi đường bộ** 🚗 (`/thu-thach/duong-bo`): đi từ nước này sang nước kia chỉ qua các nước láng giềng. Bản đồ tự phóng to theo hành trình và bấm được; có nút Lùi lại, Gợi ý, và so với đường ngắn nhất khi tới đích.
+- 4 chặng: Dạo chơi, Đi xa, Xuyên lục địa, và Từ Việt Nam.
+
 ## [1.11.0] - 2026-12-27
 
 ### Đã thêm

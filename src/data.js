@@ -93,6 +93,7 @@ function normalize(raw, viNames, extraMap, details) {
     languages: pickLanguages(raw, details),
     currencies: pickCurrencies(raw, details),
     landlocked: raw.landlocked === true,
+    latlng: Array.isArray(raw.latlng) && raw.latlng.length === 2 ? raw.latlng : null,
     area: typeof raw.area === 'number' ? raw.area : null,
     // nội dung phong phú (có thể null)
     tourism: extra?.tourism || null,

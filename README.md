@@ -12,6 +12,7 @@ Trang web vui nhộn giúp các bạn nhỏ (6–12 tuổi) **khám phá và h�
   - 🚩 **Đoán cờ** — 3 kiểu: cờ→tên Việt, tên→cờ, cờ→tên **tiếng Anh** (đọc to đáp án); chọn được **theo châu lục**.
   - 🏛️ **Đoán thủ đô** — 2 kiểu: nước→thủ đô, thủ đô→nước; chọn được theo châu lục.
   - 🗺️ **Tìm trên bản đồ** — hiện tên nước, bé bấm đúng vị trí trên bản đồ.
+  - 🚗 **Đi đường bộ** — đi từ nước này sang nước kia chỉ qua các nước láng giềng, tìm đường ngắn nhất; có bản đồ, gợi ý và chặng khởi hành từ Việt Nam.
   - 🃏 **Lật thẻ ghi nhớ** — ghép cặp lá cờ ↔ tên nước.
 - 🔁 **Ôn câu hay sai**: Đoán cờ và Đoán thủ đô tự ghi nhớ câu bé trả lời sai để ôn lại; đúng 2 lần thì coi như đã thuộc.
 - 📔 **Bộ sưu tập**: cờ đã xem/đoán đúng được "đóng tem", theo dõi tiến độ theo từng châu lục.

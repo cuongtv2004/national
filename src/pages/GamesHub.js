@@ -7,6 +7,7 @@ const GAMES = [
   { to: '/thu-thach/doan-co', kind: 'flag', icon: '🚩', title: 'Đoán cờ', desc: 'Nhìn cờ đoán tên, hoặc học tên tiếng Anh', color: '#E8294A' },
   { to: '/thu-thach/thu-do', kind: 'capital', icon: '🏛️', title: 'Đoán thủ đô', desc: 'Nước nào có thủ đô nào? Nhìn cờ và đoán nhé', color: '#EA580C' },
   { to: '/thu-thach/ban-do', icon: '🗺️', title: 'Tìm trên bản đồ', desc: 'Tìm đúng vị trí quốc gia trên bản đồ', color: '#16A34A' },
+  { to: '/thu-thach/duong-bo', icon: '🚗', title: 'Đi đường bộ', desc: 'Lái xe qua các nước láng giềng để tới đích', color: '#3B82F6' },
   { to: '/thu-thach/lat-the', icon: '🃏', title: 'Lật thẻ ghi nhớ', desc: 'Lật thẻ tìm cặp cờ và tên giống nhau', color: '#7C3AED' },
 ]
 
@@ -16,7 +17,7 @@ export function GamesHub() {
     <div class="max-w-3xl mx-auto px-4 py-10">
       <h1 class="font-display text-4xl font-extrabold mb-2 text-center">Trò chơi 🎮</h1>
       <p class="text-muted mb-8 text-center">Chọn một trò chơi để vừa chơi vừa học cờ nhé!</p>
-      <div class="grid sm:grid-cols-2 gap-4">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         ${GAMES.map(
           (g) => html`
             <${Link}
