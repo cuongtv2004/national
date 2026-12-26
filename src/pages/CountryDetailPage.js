@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { html } from '../html.js'
-import { useCountry } from '../context.js'
+import { useCountries, useCountry } from '../context.js'
 import { Spinner, ErrorBox } from '../components/Spinner.js'
 import { ImageCard } from '../components/ImageCard.js'
 import { speak, canSpeak } from '../utils/speak.js'
@@ -53,6 +53,38 @@ function Section({ icon, title, children }) {
   `
 }
 
+const MAX_LANGS = 4
+
+function Neighbors({ country }) {
+  const { countries } = useCountries()
+  const list = country.neighbors
+    .map((code) => countries.find((c) => c.code === code))
+    .filter(Boolean)
+    .sort((a, b) => a.nameVi.localeCompare(b.nameVi, 'vi'))
+  return html`
+    <${Section} icon="🧭" title="Nước láng giềng">
+      ${list.length
+        ? html`<p class="text-muted text-sm mb-3">Bấm vào một nước để sang thăm nhé!</p>
+            <div class="flex flex-wrap gap-2">
+              ${list.map(
+                (c) => html`<${Link}
+                  key=${c.code}
+                  to=${`/quoc-gia/${c.lower}`}
+                  class="inline-flex items-center gap-2 min-h-[48px] bg-surface-2 rounded-full pl-3 pr-4 py-2 font-semibold
+                         border border-white/5 hover:border-accent transition-colors"
+                >
+                  <img src=${c.flagPng} alt="" loading="lazy" class="w-9 h-6 object-contain" />${c.nameVi}
+                <//>`
+              )}
+            </div>`
+        : html`<p class="leading-relaxed">🌊 Không có nước láng giềng nào trên đất liền, xung quanh là biển!</p>`}
+      ${country.landlocked
+        ? html`<p class="text-muted text-sm mt-3">⛰️ Bốn phía đều là đất liền, không giáp biển.</p>`
+        : null}
+    <//>
+  `
+}
+
 export function CountryDetailPage() {
   const { code } = useParams()
   const { country, loading, error } = useCountry(code)
@@ -62,6 +94,7 @@ export function CountryDetailPage() {
   useEffect(() => {
     if (country) {
       rememberVisit(country.code)
+      setBroken(false) // sang nước khác thì thử tải lại ảnh cờ
       window.scrollTo({ top: 0 })
     }
   }, [country?.code])
@@ -70,6 +103,11 @@ export function CountryDetailPage() {
   if (error) return html`<${ErrorBox} message=${error} />`
   if (!country)
     return html`<${ErrorBox} message="Không tìm thấy quốc gia này. Thử quay lại trang Khám phá nhé!" />`
+
+  const langs = country.languages
+  const langText =
+    langs.slice(0, MAX_LANGS).join(', ') + (langs.length > MAX_LANGS ? ` và ${langs.length - MAX_LANGS} ngôn ngữ khác` : '')
+  const moneyText = country.currencies.map((c) => (c.symbol ? `${c.name} (${c.symbol})` : c.name)).join(', ')
 
   const areaText = country.area ? country.area.toLocaleString('vi-VN') + ' km²' : 'Chưa rõ'
 
@@ -106,11 +144,19 @@ export function CountryDetailPage() {
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-3 mb-6">
+      <div class="grid grid-cols-3 gap-3 mb-3">
         <${InfoStat} icon="🏛️" label="Thủ đô" value=${country.capital} />
         <${InfoStat} icon="🌍" label="Châu lục" value=${country.continentVi} />
         <${InfoStat} icon="📐" label="Diện tích" value=${areaText} />
       </div>
+      <div class="grid grid-cols-2 gap-3 mb-6">
+        <${InfoStat} icon="🗣️" label="Ngôn ngữ" value=${langText || 'Chưa rõ'} />
+        <${InfoStat} icon="💰" label="Tiền tệ" value=${moneyText || 'Chưa rõ'} />
+      </div>
+
+      ${country.hasVi
+        ? html`<div class="mb-6"><${Neighbors} country=${country} /></div>`
+        : null}
 
       ${country.flagDescription &&
       html`<div class="mb-6">
