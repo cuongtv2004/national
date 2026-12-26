@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import { html } from '../html.js'
 import { loadProgress } from '../utils/score.js'
+import { getMistakes } from '../utils/mistakes.js'
 
 const GAMES = [
-  { to: '/thu-thach/doan-co', icon: '🚩', title: 'Đoán cờ', desc: 'Nhìn cờ đoán tên, hoặc học tên tiếng Anh', color: '#E8294A' },
-  { to: '/thu-thach/thu-do', icon: '🏛️', title: 'Đoán thủ đô', desc: 'Nước nào có thủ đô nào? Nhìn cờ và đoán nhé', color: '#EA580C' },
+  { to: '/thu-thach/doan-co', kind: 'flag', icon: '🚩', title: 'Đoán cờ', desc: 'Nhìn cờ đoán tên, hoặc học tên tiếng Anh', color: '#E8294A' },
+  { to: '/thu-thach/thu-do', kind: 'capital', icon: '🏛️', title: 'Đoán thủ đô', desc: 'Nước nào có thủ đô nào? Nhìn cờ và đoán nhé', color: '#EA580C' },
   { to: '/thu-thach/ban-do', icon: '🗺️', title: 'Tìm trên bản đồ', desc: 'Tìm đúng vị trí quốc gia trên bản đồ', color: '#16A34A' },
   { to: '/thu-thach/lat-the', icon: '🃏', title: 'Lật thẻ ghi nhớ', desc: 'Lật thẻ tìm cặp cờ và tên giống nhau', color: '#7C3AED' },
 ]
@@ -27,6 +28,11 @@ export function GamesHub() {
               <div class="text-5xl mb-2" aria-hidden="true">${g.icon}</div>
               <div class="text-xl">${g.title}</div>
               <div class="text-sm font-body font-medium opacity-90 mt-1">${g.desc}</div>
+              ${g.kind && getMistakes(g.kind).size > 0
+                ? html`<div class="inline-block mt-3 bg-ground text-ink text-sm font-body font-semibold rounded-full px-3 py-1">
+                    🔁 ${getMistakes(g.kind).size} câu cần ôn
+                  </div>`
+                : null}
             <//>
           `
         )}

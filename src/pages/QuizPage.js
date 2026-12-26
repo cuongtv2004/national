@@ -9,6 +9,7 @@ import { speak, canSpeak } from '../utils/speak.js'
 import { saveResult, loadProgress } from '../utils/score.js'
 import { markQuizCorrect } from '../utils/collection.js'
 import { isCapitalQuizable } from '../utils/capitalQuiz.js'
+import { getMistakes, recordAnswer, TIMES_TO_CLEAR } from '../utils/mistakes.js'
 
 const TOTAL = 10
 
@@ -29,6 +30,14 @@ const MODES = [
   { id: 'flag-en', icon: '🇬🇧', title: 'Học tiếng Anh', desc: 'Xem cờ → chọn tên tiếng Anh' },
 ]
 
+const REVIEW = 'review' // "khu vực" đặc biệt: chỉ hỏi những câu bé từng trả lời sai
+
+// Những nước cần ôn trong một trò.
+function reviewPool(countries, kind) {
+  const codes = getMistakes(kind)
+  return poolFor(countries, 'all', kind).filter((c) => codes.has(c.code))
+}
+
 // Lọc pool theo châu lục đã chọn ('all' = cả thế giới).
 function poolFor(countries, continentKey, kind) {
   // Chỉ dùng nước có tên tiếng Việt thật (loại lãnh thổ phụ thuộc & Nam Cực) cho quiz chất lượng.
@@ -39,22 +48,34 @@ function poolFor(countries, continentKey, kind) {
 
 // Tạo câu hỏi: mỗi câu 1 đáp án đúng + 3 đáp án nhiễu (cùng châu lục đang chơi).
 function buildQuestions(countries, continentKey, kind) {
-  const pool = poolFor(countries, continentKey, kind)
+  const review = continentKey === REVIEW
+  const pool = review ? reviewPool(countries, kind) : poolFor(countries, continentKey, kind)
   const total = Math.min(TOTAL, pool.length)
   const answers = sample(pool, total)
   return answers.map((ans) => {
-    let distract = pool.filter((c) => c.code !== ans.code)
+    // Khi ôn lại, đáp án nhiễu lấy cùng châu lục với đáp án đúng.
+    const from = review ? poolFor(countries, ans.continent, kind) : pool
+    let distract = from.filter((c) => c.code !== ans.code)
     if (distract.length < 3) distract = poolFor(countries, 'all', kind).filter((c) => c.code !== ans.code)
     return { answer: ans, options: shuffle([ans, ...sample(distract, 3)]) }
   })
 }
 
-function ContinentPicker({ kind, continents, counts, total, onPick }) {
+function ContinentPicker({ kind, continents, counts, total, reviewCount, onPick }) {
   const usable = continents.filter((c) => (counts[c.key] || 0) >= 4)
   return html`
     <div class="max-w-2xl mx-auto px-4 py-10 text-center">
       <h1 class="font-display text-4xl font-extrabold mb-2">${KINDS[kind].title}</h1>
       <p class="text-muted mb-8">Chọn khu vực để luyện tập nhé! Bé mới học nên chọn <b>một châu lục</b> cho dễ nhớ.</p>
+      ${reviewCount > 0
+        ? html`<button
+            onClick=${() => onPick(REVIEW)}
+            class="w-full mb-4 rounded-card p-5 bg-surface border-2 border-accent hover:scale-[1.02] transition-transform"
+          >
+            <div class="font-display font-bold text-xl">🔁 Ôn câu hay sai <span class="text-accent">(${reviewCount})</span></div>
+            <div class="text-sm text-muted mt-1">Trả lời đúng ${TIMES_TO_CLEAR} lần là em đã thuộc!</div>
+          </button>`
+        : null}
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
         <button
           onClick=${() => onPick('all')}
@@ -152,6 +173,7 @@ export function QuizPage({ kind = 'flag' }) {
   const [streak, setStreak] = useState(0)
   const [bestStreak, setBestStreak] = useState(0)
   const [finished, setFinished] = useState(false)
+  const [wrongs, setWrongs] = useState([]) // các nước trả lời sai trong lượt này
   const [finalProgress, setFinalProgress] = useState(null)
 
   // Đếm số nước dùng được trong trò này theo châu lục.
@@ -164,6 +186,8 @@ export function QuizPage({ kind = 'flag' }) {
   const regionLabel =
     continent === 'all'
       ? 'Cả thế giới'
+      : continent === REVIEW
+      ? 'Ôn câu hay sai'
       : continents.find((c) => c.key === continent)?.nameVi || continent
 
   const start = useCallback(
@@ -176,6 +200,7 @@ export function QuizPage({ kind = 'flag' }) {
       setStreak(0)
       setBestStreak(0)
       setFinished(false)
+      setWrongs([])
     },
     [countries, continent, kind]
   )
@@ -194,6 +219,8 @@ export function QuizPage({ kind = 'flag' }) {
     setPicked(opt)
     const correct = opt.code === current.answer.code
     if (correct) markQuizCorrect(current.answer.code)
+    else setWrongs((l) => [...l, current.answer])
+    recordAnswer(kind, current.answer.code, correct)
     const newScore = correct ? score + 1 : score
     const newStreak = correct ? streak + 1 : 0
     const newBest = Math.max(bestStreak, newStreak)
@@ -222,22 +249,47 @@ export function QuizPage({ kind = 'flag' }) {
       continents=${continents}
       counts=${counts}
       total=${Object.values(counts).reduce((a, b) => a + b, 0)}
+      reviewCount=${reviewPool(countries, kind).length}
       onPick=${(key) => setContinent(key)}
     />`
   if (!mode) return html`<${ModePicker} modes=${kind === 'capital' ? CAPITAL_MODES : MODES} regionLabel=${regionLabel} onPick=${start} onBack=${resetAll} />`
-  if (finished)
+  if (finished) {
+    const left = reviewPool(countries, kind).length
+    const review = continent === REVIEW
     return html`<div class="px-4 py-10">
       <${ScoreBoard}
         score=${score}
         total=${total}
         progress=${finalProgress || loadProgress()}
-        onReplay=${() => start(mode)}
+        onReplay=${() => (review && !left ? resetAll() : start(mode))}
         onExplore=${() => navigate('/kham-pha')}
       />
+      ${wrongs.length
+        ? html`<div class="max-w-md mx-auto mt-6 bg-surface rounded-card p-5 border border-white/10">
+            <h2 class="font-display text-lg font-bold mb-3">📝 Cùng ghi nhớ nhé</h2>
+            <ul class="space-y-2">
+              ${wrongs.map(
+                (c) => html`<li key=${c.code} class="flex items-center gap-3">
+                  <img src=${c.flagPng} alt="" class="w-12 h-8 object-contain shrink-0" />
+                  <span class="min-w-0">
+                    <span class="font-semibold">${c.nameVi}</span>
+                    ${kind === 'capital' ? html`<span class="text-muted"> — ${c.capital}</span>` : null}
+                  </span>
+                </li>`
+              )}
+            </ul>
+          </div>`
+        : null}
+      ${review && !left
+        ? html`<p class="text-center mt-6 font-display text-lg font-bold text-accent">🌟 Em đã thuộc hết các câu cần ôn!</p>`
+        : null}
       <div class="text-center mt-4">
-        <button onClick=${resetAll} class="text-muted hover:text-ink text-sm">← Chọn khu vực / kiểu chơi khác</button>
+        <button onClick=${resetAll} class="text-muted hover:text-ink text-sm">
+          ← ${left && !review ? `Chọn khu vực khác hoặc ôn ${left} câu hay sai` : 'Chọn khu vực / kiểu chơi khác'}
+        </button>
       </div>
     </div>`
+  }
 
   if (!current) return html`<${Spinner} />`
 

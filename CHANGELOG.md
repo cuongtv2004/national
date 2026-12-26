@@ -5,6 +5,12 @@ Toàn bộ thay đổi đáng chú ý của dự án **Cờ Các Nước** đư�
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.10.0] - 2026-12-27
+
+### Đã thêm
+- **Ôn câu hay sai** 🔁 cho trò Đoán cờ và Đoán thủ đô: site tự ghi nhớ câu bé trả lời sai (lưu trong máy), bé vào ôn lại lúc chọn khu vực. Trả lời đúng 2 lần thì câu đó được gỡ khỏi danh sách.
+- Cuối mỗi lượt có mục "Cùng ghi nhớ nhé" liệt kê các câu vừa sai kèm đáp án; trang Trò chơi hiện số câu cần ôn.
+
 ## [1.9.0] - 2026-12-26
 
 ### Đã thêm

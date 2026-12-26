@@ -13,6 +13,7 @@ Trang web vui nhộn giúp các bạn nhỏ (6–12 tuổi) **khám phá và h�
   - 🏛️ **Đoán thủ đô** — 2 kiểu: nước→thủ đô, thủ đô→nước; chọn được theo châu lục.
   - 🗺️ **Tìm trên bản đồ** — hiện tên nước, bé bấm đúng vị trí trên bản đồ.
   - 🃏 **Lật thẻ ghi nhớ** — ghép cặp lá cờ ↔ tên nước.
+- 🔁 **Ôn câu hay sai**: Đoán cờ và Đoán thủ đô tự ghi nhớ câu bé trả lời sai để ôn lại; đúng 2 lần thì coi như đã thuộc.
 - 📔 **Bộ sưu tập**: cờ đã xem/đoán đúng được "đóng tem", theo dõi tiến độ theo từng châu lục.
 - 👀 **Cờ song sinh**: các cặp cờ trông giống nhau và cách phân biệt.
 - ⭐ **Sao & huy hiệu** lưu trong máy (localStorage).
