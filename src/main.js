@@ -29,7 +29,8 @@ function App() {
               <${Route} path="/kham-pha" element=${html`<${GalleryPage} />`} />
               <${Route} path="/quoc-gia/:code" element=${html`<${CountryDetailPage} />`} />
               <${Route} path="/thu-thach" element=${html`<${GamesHub} />`} />
-              <${Route} path="/thu-thach/doan-co" element=${html`<${QuizPage} />`} />
+              <${Route} path="/thu-thach/doan-co" element=${html`<${QuizPage} key="flag" />`} />
+              <${Route} path="/thu-thach/thu-do" element=${html`<${QuizPage} key="capital" kind="capital" />`} />
               <${Route} path="/thu-thach/ban-do" element=${html`<${MapQuizPage} />`} />
               <${Route} path="/thu-thach/lat-the" element=${html`<${MemoryPage} />`} />
               <${Route} path="/bo-suu-tap" element=${html`<${CollectionPage} />`} />

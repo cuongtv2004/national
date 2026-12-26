@@ -10,6 +10,7 @@ Trang web vui nhộn giúp các bạn nhỏ (6–12 tuổi) **khám phá và h�
 - 📄 **Chi tiết quốc gia**: cờ lớn, tên Việt / Anh / tên người (Vietnamese) kèm nút 🔊 **phát âm tiếng Anh**; thủ đô – châu lục – diện tích; **🎨 Ý nghĩa lá cờ**; và các mục **Du lịch / Văn hóa / Ẩm thực / Bạn có biết không?** (kèm ảnh minh họa).
 - 🎮 **Trò chơi** (trang tổng hợp):
   - 🚩 **Đoán cờ** — 3 kiểu: cờ→tên Việt, tên→cờ, cờ→tên **tiếng Anh** (đọc to đáp án); chọn được **theo châu lục**.
+  - 🏛️ **Đoán thủ đô** — 2 kiểu: nước→thủ đô, thủ đô→nước; chọn được theo châu lục.
   - 🗺️ **Tìm trên bản đồ** — hiện tên nước, bé bấm đúng vị trí trên bản đồ.
   - 🃏 **Lật thẻ ghi nhớ** — ghép cặp lá cờ ↔ tên nước.
 - 📔 **Bộ sưu tập**: cờ đã xem/đoán đúng được "đóng tem", theo dõi tiến độ theo từng châu lục.
