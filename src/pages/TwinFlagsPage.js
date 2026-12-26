@@ -9,7 +9,7 @@ function FlagMini({ country }) {
   return html`
     <${Link} to=${`/quoc-gia/${country.lower}`} class="flex-1 min-w-0 group">
       <div class="flag-img w-full rounded-flag overflow-hidden border border-white/10 group-hover:border-accent/50 transition-colors">
-        <img src=${country.flagPng} alt=${'Cờ ' + country.nameVi} loading="lazy" class="w-full h-full object-cover" />
+        <img src=${country.flagPng} alt=${'Cờ ' + country.nameVi} loading="lazy" class="w-full h-full object-contain" />
       </div>
       <div class="font-display font-bold text-center mt-2 text-sm sm:text-base truncate">${country.nameVi}</div>
     <//>

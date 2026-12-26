@@ -80,7 +80,7 @@ export function HeroSection({ mysteryCountry }) {
           <div class="mt-10 inline-block bg-surface/80 backdrop-blur rounded-card p-6 border border-white/10">
             <p class="font-display text-lg mb-3">🔮 Lá cờ bí ẩn hôm nay</p>
             <div class="w-48 h-32 mx-auto rounded-flag overflow-hidden border border-white/10 flag-img">
-              <img src=${mysteryCountry.flagPng2x} alt="Lá cờ bí ẩn" class="w-full h-full object-cover blur-[2px]" />
+              <img src=${mysteryCountry.flagPng2x} alt="Lá cờ bí ẩn" class="w-full h-full object-contain blur-[2px]" />
             </div>
             <${Link}
               to="/thu-thach"
