@@ -4,13 +4,16 @@ Trang web vừa học vừa chơi cho các bạn nhỏ: bé **sắp vào lớp 1
 
 ## ✨ Tính năng
 
-- 🏠 **Trang chủ**: chọn trò theo góc học (Toán, Chữ cái, Tư duy, Thế giới), đếm tổng số sao của bé.
+- 🏠 **Trang chủ**: chọn trò theo góc học (Toán, Chữ cái, Tiếng Anh, Tư duy, Thế giới), đếm tổng số sao của bé.
 - 🎒 **Trò cho bé sắp vào lớp 1** (tự đọc đề bằng tiếng Việt, sai thì gợi ý chứ không trừ điểm):
   - 🍎 **Đếm hình** — đếm đến 5, đến 10, đếm đúng loại, so sánh nhiều hơn/ít hơn.
   - 🐘 **Kéo co với voi** — cộng trừ trong phạm vi 10, mỗi câu đúng kéo voi gần vũng nước hơn.
   - 🔍 **Tìm chữ giống nhau** — nhận mặt chữ, phân biệt chữ dễ nhầm, ghép chữ hoa với chữ thường.
   - 👂 **Nghe và chọn chữ** — nghe âm rồi chọn chữ, đủ 29 chữ cái.
   - 🖼️ **Chữ nào đứng đầu** — nhìn hình, tìm chữ đầu của từ.
+  - 🎨 **Học từ mới** — 50 từ tiếng Anh theo 5 chủ đề, xem hình và nghe đọc.
+  - 🎧 **Nghe và chọn hình** — nghe từ tiếng Anh rồi chọn đúng hình.
+  - 🐥 **Nghe và đếm** — nghe "three cats" rồi chọn hình có 3 con mèo.
   - 🚂 **Tìm quy luật** — đoán toa tàu tiếp theo chở hình hay số gì.
 - 🌍 **Thế giới**: hiệu ứng "mưa cờ", lá cờ bí ẩn mỗi ngày, cờ nổi bật, lưới châu lục.
 - 🗺️ **Bản đồ thế giới**: tô màu theo châu lục, chạm xem tên nước. Có nút chuyển sang **🌐 Quả địa cầu 3D** xoay được bằng tay (kéo để xoay, chạm để chọn nước).
@@ -41,8 +44,8 @@ Toàn bộ chạy bằng **ES Modules + CDN** ngay trong trình duyệt, **khôn
 | Dữ liệu quốc gia | `data/countries.json` (bộ dữ liệu mở mledoze/countries) |
 | Ảnh cờ | flagcdn.com |
 | Ảnh du lịch/ẩm thực/văn hóa | Wikipedia tiếng Việt (tự tìm theo tên) |
-| Phát âm tiếng Anh | Web Speech API (có sẵn trong trình duyệt) |
-| Đọc tiếng Việt | file mp3 giọng Google trong `audio/vi/` |
+| Phát âm tên nước | Web Speech API (có sẵn trong trình duyệt) |
+| Giọng đọc trong các trò cho bé | file mp3 giọng Google trong `audio/` |
 
 ## ▶️ Chạy thử trên máy
 
@@ -83,10 +86,10 @@ national/
 │   ├── images.json             # ảnh đã duyệt cho từng từ khóa du lịch/ẩm thực/văn hóa
 │   ├── details-vi.json         # tên tiếng Việt của ngôn ngữ, tiền tệ + chỗ sửa dữ liệu gốc
 │   ├── continents-vi.json      # châu lục (tên, màu, emoji)
-│   ├── voice.json             # câu đọc tiếng Việt -> tên file trong audio/vi/
+│   ├── voice-vi.json, voice-en.json  # câu đọc -> tên file trong audio/vi/, audio/en/
 │   ├── twin-flags.json         # các cặp cờ song sinh
 │   └── countries-110m.json     # bản đồ thế giới (TopoJSON)
-├── audio/vi/           # file giọng đọc tiếng Việt
+├── audio/              # file giọng đọc: vi/ và en/
 ├── src/
 │   ├── main.js         # gốc app + định tuyến
 │   ├── data.js         # nạp & ghép dữ liệu
@@ -125,14 +128,15 @@ Xem [CHANGELOG.md](CHANGELOG.md) để biết các phiên bản và thay đổi.
 
 Sửa `src/utils/learnGames.js`: mỗi trò là một mục trong `LEARN_GAMES`, mỗi màn có tên và hàm `make()` ra câu hỏi. Trang chủ tự hiện trò mới. Kiểu câu hỏi mới thì thêm cách vẽ vào `src/components/LearnScenes.js`.
 
-Từ và hình của trò Chữ nào đứng đầu nằm trong `src/utils/letters.js`.
+Từ và hình của trò Chữ nào đứng đầu nằm trong `src/utils/letters.js`, từ tiếng Anh nằm trong `src/utils/english.js`.
 
-## 🔊 Giọng đọc tiếng Việt
+## 🔊 Giọng đọc
 
-Site phát các file có sẵn trong `audio/vi/`, tạo từ giọng Google Dịch. Thêm hoặc sửa câu đọc thì chạy (cần mạng):
+Site phát các file có sẵn trong `audio/`, tạo từ giọng Google Dịch. Thêm hoặc sửa câu đọc thì chạy (cần mạng):
 
 ```bash
 python scripts/make_voice.py "Câu mới cần đọc"
+python scripts/make_voice.py --en "three cats"
 ```
 
 Câu nào chưa có file sẽ hiện cảnh báo `Chưa có file giọng đọc` trong Console và tạm dùng giọng máy nếu có.

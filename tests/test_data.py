@@ -30,11 +30,12 @@ class TestCountriesDataset(unittest.TestCase):
 
 class TestVoice(unittest.TestCase):
     def test_every_text_has_an_mp3(self):
-        voice = load("voice.json")
-        folder = os.path.join(ROOT, "audio", "vi")
-        self.assertEqual(set(voice.values()), set(os.listdir(folder)))
-        for text, name in voice.items():
-            self.assertGreater(os.path.getsize(os.path.join(folder, name)), 1000, text)
+        for lang in ("vi", "en"):
+            voice = load(f"voice-{lang}.json")
+            folder = os.path.join(ROOT, "audio", lang)
+            self.assertEqual(set(voice.values()), set(os.listdir(folder)))
+            for text, name in voice.items():
+                self.assertGreater(os.path.getsize(os.path.join(folder, name)), 1000, text)
 
 
 class TestVietnameseNames(unittest.TestCase):
