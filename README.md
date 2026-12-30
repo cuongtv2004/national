@@ -1,10 +1,15 @@
 # 🌍 Cờ Các Nước
 
-Trang web vui nhộn giúp các bạn nhỏ (6–12 tuổi) **khám phá và học về cờ các quốc gia** trên thế giới — vừa chơi, vừa học, vừa luyện tiếng Anh.
+Trang web vừa học vừa chơi cho các bạn nhỏ: bé **sắp vào lớp 1** làm quen với đếm số, cộng trừ và quy luật; bé lớn hơn **khám phá cờ các quốc gia** trên thế giới và luyện tiếng Anh.
 
 ## ✨ Tính năng
 
-- 🏠 **Trang chủ**: hiệu ứng "mưa cờ", lá cờ bí ẩn mỗi ngày, cờ nổi bật, lưới châu lục.
+- 🏠 **Trang chủ**: chọn trò theo góc học (Toán, Tư duy, Thế giới), đếm tổng số sao của bé.
+- 🎒 **Trò cho bé sắp vào lớp 1** (tự đọc đề bằng tiếng Việt nếu máy có giọng Việt, sai thì gợi ý chứ không trừ điểm):
+  - 🍎 **Đếm hình** — đếm đến 5, đến 10, đếm đúng loại, so sánh nhiều hơn/ít hơn.
+  - 🐘 **Kéo co với voi** — cộng trừ trong phạm vi 10, mỗi câu đúng kéo voi gần vũng nước hơn.
+  - 🚂 **Tìm quy luật** — đoán toa tàu tiếp theo chở hình hay số gì.
+- 🌍 **Thế giới**: hiệu ứng "mưa cờ", lá cờ bí ẩn mỗi ngày, cờ nổi bật, lưới châu lục.
 - 🗺️ **Bản đồ thế giới**: tô màu theo châu lục, chạm xem tên nước. Có nút chuyển sang **🌐 Quả địa cầu 3D** xoay được bằng tay (kéo để xoay, chạm để chọn nước).
 - 🔍 **Khám phá**: xem 250 lá cờ, tìm kiếm (gõ không dấu vẫn ra), lọc theo châu lục.
 - 📄 **Chi tiết quốc gia**: cờ lớn, tên Việt / Anh / tên người (Vietnamese) kèm nút 🔊 **phát âm tiếng Anh**; thủ đô – châu lục – diện tích – ngôn ngữ – tiền tệ; **🧭 Nước láng giềng** (bấm để sang thăm); **🎨 Ý nghĩa lá cờ**; và các mục **Du lịch / Văn hóa / Ẩm thực / Bạn có biết không?** (kèm ảnh minh họa).
@@ -81,7 +86,7 @@ national/
 │   ├── data.js         # nạp & ghép dữ liệu
 │   ├── context.js      # cung cấp dữ liệu cho toàn app
 │   ├── components/     # Navbar, FlagCard, HeroSection, Globe, ImageCard, ...
-│   ├── pages/          # Home, Map, Gallery, CountryDetail, GamesHub,
+│   ├── pages/          # Home, LearnGame, World, Map, Gallery, CountryDetail, GamesHub,
 │   │                   #   Quiz, MapQuiz, Memory, Collection, TwinFlags
 │   └── utils/          # tìm kiếm không dấu, phát âm, điểm, sưu tập, bản đồ, ảnh wiki
 └── tests/              # test_data.py + test_e2e.py
@@ -109,6 +114,10 @@ python3 -m unittest discover tests
 ## 📝 Lịch sử thay đổi
 
 Xem [CHANGELOG.md](CHANGELOG.md) để biết các phiên bản và thay đổi.
+
+## ➕ Thêm trò hoặc màn cho bé sắp vào lớp 1
+
+Sửa `src/utils/learnGames.js`: mỗi trò là một mục trong `LEARN_GAMES`, mỗi màn có tên và hàm `make()` ra câu hỏi. Trang chủ tự hiện trò mới. Kiểu câu hỏi mới thì thêm cách vẽ vào `src/components/LearnScenes.js`.
 
 ## ➕ Thêm nội dung cho một quốc gia
 

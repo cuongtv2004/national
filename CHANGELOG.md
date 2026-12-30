@@ -5,6 +5,16 @@ Toàn bộ thay đổi đáng chú ý của dự án **Cờ Các Nước** đư�
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.13.0] - 2026-12-30
+
+### Đã thêm
+- Trang chủ mới chia theo **góc học** (Toán, Tư duy, Thế giới) cho bé sắp vào lớp 1.
+- 3 trò mới, mỗi màn 8 câu và được thưởng sao: **Đếm hình** 🍎 (4 màn), **Kéo co với voi** 🐘 (cộng trừ trong phạm vi 10, 5 màn), **Tìm quy luật** 🚂 (4 màn).
+- Tự đọc đề và gợi ý bằng tiếng Việt khi máy có giọng Việt; nếu không có thì nhắc bố mẹ đọc giúp. Chọn sai không bị trừ điểm, chỉ hiện gợi ý để thử lại.
+
+### Thay đổi
+- Trang chủ cũ về cờ chuyển sang mục **Thế giới** (`/the-gioi`); menu "Trò chơi" đổi tên thành "Trò chơi cờ".
+
 ## [1.12.0] - 2026-12-27
 
 ### Đã thêm
