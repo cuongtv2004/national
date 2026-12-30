@@ -28,6 +28,15 @@ class TestCountriesDataset(unittest.TestCase):
             self.assertIn("cca2", c)
 
 
+class TestLetterSounds(unittest.TestCase):
+    def test_letters_and_audio(self):
+        letters = set("aăâbcdđeêghiklmnoôơpqrstuưvxy")
+        self.assertEqual(len(letters), 29)
+        for letter, src in load("letter-sounds.json").items():
+            self.assertIn(letter, letters)
+            self.assertTrue(src.startswith("data:audio/"), f"{letter}: không phải dữ liệu âm thanh")
+
+
 class TestVietnameseNames(unittest.TestCase):
     def setUp(self):
         self.vi = load("countries-vi.json")
