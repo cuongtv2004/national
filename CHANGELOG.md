@@ -5,6 +5,15 @@ Toàn bộ thay đổi đáng chú ý của dự án **Cờ Các Nước** đư�
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.16.0] - 2026-12-30
+
+### Đã thêm
+- Góc **Tiếng Anh** 💬 với 50 từ theo 5 chủ đề (màu sắc, con vật, số đếm, đồ ăn, quanh bé) và 3 trò: **Học từ mới** 🎨 (xem thẻ, nghe đọc), **Nghe và chọn hình** 🎧 (6 màn), **Nghe và đếm** 🐥 ("three cats" là mấy con mèo?, 3 màn).
+- 100 file giọng Google tiếng Anh trong `audio/en/`; `scripts/make_voice.py --en` để thêm câu.
+
+### Thay đổi
+- `data/voice.json` đổi tên thành `data/voice-vi.json`, thêm `data/voice-en.json`.
+
 ## [1.15.0] - 2026-12-30
 
 ### Thay đổi

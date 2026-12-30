@@ -3,10 +3,11 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { html } from '../html.js'
 import { LEARN_GAMES, makeRound } from '../utils/learnGames.js'
 import { getStars, saveStars, starsFor } from '../utils/learnProgress.js'
-import { speakVi, stopSpeaking } from '../utils/speakVi.js'
+import { ask, speakVi, stopSpeaking } from '../utils/voice.js'
 import { LETTERS } from '../utils/letters.js'
 import { CountScene, ItemGroup, MathScene, PatternScene, TugScene } from '../components/LearnScenes.js'
 import { LetterScene, ListenScene, WordScene } from '../components/LetterScenes.js'
+import { WordCards, WordPicture } from '../components/EnglishScenes.js'
 
 const SCENES = { count: CountScene, math: MathScene, pattern: PatternScene, letter: LetterScene, listen: ListenScene, word: WordScene }
 const PRAISES = ['Đúng rồi!', 'Giỏi quá!', 'Hay lắm!', 'Tuyệt vời!']
@@ -70,10 +71,12 @@ function Choice({ c, q, state, hinted, onClick }) {
   return html`<button
     onClick=${onClick}
     disabled=${state !== 'idle'}
-    aria-label=${c.count ? `${c.count} ${c.name}` : undefined}
+    aria-label=${c.count ? `${c.count} ${c.name}` : c.word ? c.word.vi : undefined}
     class=${`rounded-card border-4 min-h-[88px] p-2 font-display text-5xl font-extrabold transition-colors flex items-center justify-center ${look} ${state === 'wrong' ? 'animate-wiggle' : ''}`}
-  >${q.type === 'compare'
-    ? html`<${ItemGroup} emoji=${c.emoji} count=${c.count} numbered=${hinted} size="text-xl sm:text-4xl" />`
+  >${c.word
+    ? html`<${WordPicture} word=${c.word} />`
+    : c.count
+    ? html`<${ItemGroup} emoji=${c.emoji} count=${c.count} numbered=${hinted && q.type === 'compare'} size="text-xl sm:text-4xl" />`
     : LETTERS.includes(c.label)
     ? html`<span class="font-letter leading-tight">${c.label}</span>`
     : c.label}</button>`
@@ -93,7 +96,7 @@ function Play({ game, level, onReplay }) {
   const hinted = wrong.length > 0
 
   useEffect(() => {
-    if (!finished) speakVi(q.say)
+    if (!finished) ask(q)
   }, [idx])
 
   useEffect(
@@ -108,7 +111,8 @@ function Play({ game, level, onReplay }) {
     if (solved || wrong.includes(value)) return
     if (value !== q.answer) {
       setWrong([...wrong, value])
-      speakVi(q.type === 'listen' ? q.say : `Chưa đúng. ${q.hint}`) // trò nghe: đọc lại chữ
+      if (q.type === 'listen') ask(q) // trò nghe: đọc lại
+      else speakVi(`Chưa đúng. ${q.hint}`)
       return
     }
     const correct = firstTry + (hinted ? 0 : 1)
@@ -116,13 +120,14 @@ function Play({ game, level, onReplay }) {
     setSolved(true)
     setFirstTry(correct)
     setPraise(text)
-    speakVi(text)
+    if (q.lang === 'en') ask(q) // nghe lại từ tiếng Anh vừa chọn đúng
+    else speakVi(text)
     timer.current = setTimeout(() => {
       if (idx + 1 >= round.length) saveStars(game.id, level, starsFor(correct, round.length))
       setIdx(idx + 1)
       setWrong([])
       setSolved(false)
-    }, 1500)
+    }, q.lang === 'en' ? 1800 : 1500)
   }
 
   if (finished) {
@@ -133,7 +138,7 @@ function Play({ game, level, onReplay }) {
   }
 
   const Scene = SCENES[q.type]
-  const cols = q.type === 'compare' ? 'grid-cols-2' : q.choices.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'
+  const cols = q.choices[0].count ? 'grid-cols-2' : q.choices.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'
   const done = idx + (solved ? 1 : 0)
 
   return html`
@@ -151,7 +156,7 @@ function Play({ game, level, onReplay }) {
       <div class="flex items-center justify-center gap-3 mb-4">
         <h1 class=${q.type === 'math' ? 'sr-only' : 'font-display text-3xl font-extrabold text-center'}>${q.type === 'math' ? q.say : q.prompt}</h1>
         ${q.type !== 'listen'
-          ? html`<button onClick=${() => speakVi(q.say)} aria-label="Đọc lại đề" class="w-12 h-12 shrink-0 rounded-full bg-accent text-2xl">🔊</button>`
+          ? html`<button onClick=${() => ask(q)} aria-label="Đọc lại đề" class="w-12 h-12 shrink-0 rounded-full bg-accent text-2xl">🔊</button>`
           : null}
       </div>
 
@@ -177,6 +182,22 @@ function Play({ game, level, onReplay }) {
   `
 }
 
+// Màn học từ: xem hết thẻ là được 3 sao.
+function CardsLevel({ game, level, onReplay }) {
+  const [done, setDone] = useState(false)
+  if (done) {
+    return html`<div class="px-4 py-8"><${Result} game=${game} level=${level} stars=${3} onReplay=${onReplay} /></div>`
+  }
+  return html`<${WordCards}
+    game=${game}
+    words=${game.levels[level - 1].words}
+    onDone=${() => {
+      saveStars(game.id, level, 3)
+      setDone(true)
+    }}
+  />`
+}
+
 export function LearnGamePage() {
   const { gameId, level } = useParams()
   const [replay, setReplay] = useState(0)
@@ -189,5 +210,6 @@ export function LearnGamePage() {
   if (!game) return html`<${Navigate} to="/" replace />`
   if (!level) return html`<${LevelPicker} game=${game} />`
   if (!game.levels[level - 1]) return html`<${Navigate} to=${`/hoc/${game.id}`} replace />`
-  return html`<${Play} key=${`${game.id}/${level}/${replay}`} game=${game} level=${Number(level)} onReplay=${() => setReplay((r) => r + 1)} />`
+  const Level = game.levels[level - 1].words ? CardsLevel : Play
+  return html`<${Level} key=${`${game.id}/${level}/${replay}`} game=${game} level=${Number(level)} onReplay=${() => setReplay((r) => r + 1)} />`
 }

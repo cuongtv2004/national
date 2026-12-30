@@ -1,5 +1,5 @@
 import { html } from '../html.js'
-import { speakVi } from '../utils/speakVi.js'
+import { ask } from '../utils/voice.js'
 
 export function LetterScene({ q }) {
   return html`<div class="text-center">
@@ -7,9 +7,12 @@ export function LetterScene({ q }) {
   </div>`
 }
 
-export function ListenScene({ q }) {
+export function ListenScene({ q, hinted, solved }) {
   return html`<div class="text-center">
-    <button onClick=${() => speakVi(q.say)} aria-label="Nghe lại chữ" class="w-32 h-32 rounded-full bg-accent text-6xl hover:scale-105 transition-transform">🔊</button>
+    <button onClick=${() => ask(q)} aria-label="Nghe lại" class="w-32 h-32 rounded-full bg-accent text-6xl hover:scale-105 transition-transform">🔊</button>
+    ${q.lang === 'en'
+      ? html`<div class="font-letter text-3xl min-h-[2.75rem] mt-2">${solved || hinted ? q.say : ''}</div>`
+      : null}
   </div>`
 }
 

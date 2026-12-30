@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { html } from '../html.js'
-import { speakVi } from '../utils/speakVi.js'
+import { speakVi } from '../utils/voice.js'
 
 // Nhóm hình, mỗi hàng tối đa 5 để bé dễ đếm. crossed: số hình cuối bị gạch đi.
 export function ItemGroup({ emoji, count, crossed = 0, numbered = false, size = 'text-3xl sm:text-4xl' }) {

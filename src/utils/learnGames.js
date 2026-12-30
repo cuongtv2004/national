@@ -1,8 +1,10 @@
 // Các trò cho bé sắp vào lớp 1: thông tin trò, các màn và cách ra câu hỏi.
 // Mỗi câu hỏi: { key, type, prompt, say, hint, choices: [{ value, ... }], answer, ...dữ liệu để vẽ }
+//   lang: 'en' nếu say là tiếng Anh
 //   prompt: chữ trên màn hình · say: câu được đọc to · hint: gợi ý khi bé chọn sai
 import { shuffle, sample } from './shuffle.js'
 import { LETTERS, LETTER_SOUNDS, LOOK_ALIKE, WORDS, looksAlike, soundsAlike } from './letters.js'
+import { ALL_WORDS, ANIMALS, TOPICS, countPhrase } from './english.js'
 
 export const QUESTIONS_PER_LEVEL = 8
 
@@ -208,11 +210,51 @@ function wordQuestion(letters) {
   }
 }
 
+// --- Tiếng Anh ---
+function englishQuestion(words) {
+  const word = pick(words)
+  return {
+    key: word.en,
+    type: 'listen',
+    lang: 'en',
+    prompt: 'Nghe rồi chọn hình',
+    say: word.en,
+    hint: `“${word.en}” là ${word.vi}`,
+    choices: shuffle([word, ...sample(words.filter((w) => w !== word), 3)]).map((w) => ({ value: w.en, word: w })),
+    answer: word.en,
+  }
+}
+
+// mode: 'number' chỉ khác số lượng · 'animal' chỉ khác con vật · 'both' khác cả hai
+function countPhraseQuestion(mode) {
+  const n = rand(1, 5)
+  const [animal, other, third, fourth] = sample(ANIMALS, 4)
+  const [m, k, l] = sample([1, 2, 3, 4, 5].filter((x) => x !== n), 3)
+  const wrong = {
+    number: [[m, animal], [k, animal], [l, animal]],
+    animal: [[n, other], [n, third], [n, fourth]],
+    both: [[m, animal], [n, other], [m, other]],
+  }[mode]
+  const toChoice = ([count, a]) => ({ value: countPhrase(count, a), emoji: a.emoji, name: a.vi, count })
+  const answer = countPhrase(n, animal)
+  return {
+    key: answer,
+    type: 'listen',
+    lang: 'en',
+    prompt: 'Nghe rồi chọn hình',
+    say: answer,
+    hint: `“${answer}” là ${n} ${animal.vi}`,
+    choices: shuffle([[n, animal], ...wrong]).map(toChoice),
+    answer,
+  }
+}
+
 const WORD_LETTERS = [...new Set(WORDS.map((w) => w.letter))]
 
 export const CORNERS = [
   { id: 'toan', icon: '🔢', title: 'Toán' },
   { id: 'chu-cai', icon: '🔤', title: 'Chữ cái' },
+  { id: 'tieng-anh', icon: '💬', title: 'Tiếng Anh' },
   { id: 'tu-duy', icon: '🧩', title: 'Tư duy' },
 ]
 
@@ -285,6 +327,41 @@ export const LEARN_GAMES = [
       { name: 'Bò, cá, mèo', icon: '🐄🐟🐱', make: () => wordQuestion(['o', 'ô', 'e', 'b', 'c', 'm', 'h']) },
       { name: 'Gà, lê, voi', icon: '🐔🍐🐘', make: () => wordQuestion(['d', 'đ', 'g', 'k', 'l', 'n', 't', 'v']) },
       { name: 'Tất cả', icon: '👑', make: () => wordQuestion(WORD_LETTERS) },
+    ],
+  },
+  {
+    id: 'tu-moi',
+    corner: 'tieng-anh',
+    icon: '🎨',
+    title: 'Học từ mới',
+    desc: 'Xem hình và nghe tiếng Anh',
+    color: '#FB923C',
+    // Màn có words là màn xem thẻ, không có câu hỏi.
+    levels: TOPICS.map((t) => ({ name: t.name, icon: t.icon, words: t.words })),
+  },
+  {
+    id: 'nghe-tu',
+    corner: 'tieng-anh',
+    icon: '🎧',
+    title: 'Nghe và chọn hình',
+    desc: 'Nghe tiếng Anh, tìm đúng hình',
+    color: '#60A5FA',
+    levels: [
+      ...TOPICS.map((t) => ({ name: t.name, icon: t.icon, make: () => englishQuestion(t.words) })),
+      { name: 'Tất cả', icon: '👑', make: () => englishQuestion(ALL_WORDS) },
+    ],
+  },
+  {
+    id: 'nghe-dem',
+    corner: 'tieng-anh',
+    icon: '🐥',
+    title: 'Nghe và đếm',
+    desc: 'Three cats là mấy con mèo?',
+    color: '#A3E635',
+    levels: [
+      { name: 'Mấy con?', icon: '🖐️', make: () => countPhraseQuestion('number') },
+      { name: 'Con gì?', icon: '🐵', make: () => countPhraseQuestion('animal') },
+      { name: 'Mấy con gì?', icon: '👑', make: () => countPhraseQuestion('both') },
     ],
   },
   {
