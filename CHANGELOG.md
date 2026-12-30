@@ -5,6 +5,13 @@ Toàn bộ thay đổi đáng chú ý của dự án **Cờ Các Nước** đư�
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.14.0] - 2026-12-30
+
+### Đã thêm
+- Góc **Chữ cái** 🔤 với 3 trò: **Tìm chữ giống nhau** 🔍 (có màn chữ dễ nhầm và chữ hoa – chữ thường), **Nghe và chọn chữ** 👂 (5 màn, đủ 29 chữ), **Chữ nào đứng đầu** 🖼️ (nhìn hình đoán chữ đầu của từ).
+- Trang **Bố mẹ thu âm chữ cái** 🎙️ (`/thu-am`): thu, nghe thử, xóa từng chữ; tải file bản thu để nạp vào máy khác hoặc đưa vào `data/letter-sounds.json` cho mọi máy.
+- Chữ cái trong trò chơi dùng phông Andika, chữ a và g có dáng gần với sách lớp 1.
+
 ## [1.13.0] - 2026-12-30
 
 ### Đã thêm

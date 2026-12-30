@@ -3,10 +3,13 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { html } from '../html.js'
 import { LEARN_GAMES, makeRound } from '../utils/learnGames.js'
 import { getStars, saveStars, starsFor } from '../utils/learnProgress.js'
-import { speakVi, stopSpeaking, useViVoice } from '../utils/speakVi.js'
+import { speakVi, useViVoice } from '../utils/speakVi.js'
+import { hasRecording, loadLetterSounds, playLetter, stopSound, useLetterSounds } from '../utils/letterSounds.js'
+import { LETTERS } from '../utils/letters.js'
 import { CountScene, ItemGroup, MathScene, PatternScene, TugScene } from '../components/LearnScenes.js'
+import { LetterScene, ListenScene, WordScene } from '../components/LetterScenes.js'
 
-const SCENES = { count: CountScene, math: MathScene, pattern: PatternScene }
+const SCENES = { count: CountScene, math: MathScene, pattern: PatternScene, letter: LetterScene, listen: ListenScene, word: WordScene }
 const PRAISES = ['Đúng rồi!', 'Giỏi quá!', 'Hay lắm!', 'Tuyệt vời!']
 
 function Stars({ n, size = 'text-xl' }) {
@@ -17,6 +20,8 @@ function Stars({ n, size = 'text-xl' }) {
 
 function LevelPicker({ game }) {
   const voice = useViVoice()
+  useLetterSounds()
+  const recorded = LETTERS.filter(hasRecording).length
   const stars = getStars(game.id)
   const next = game.levels.findIndex((_, i) => !stars[i + 1]) // màn đầu tiên chưa chơi
   return html`
@@ -40,7 +45,13 @@ function LevelPicker({ game }) {
           <//>`
         )}
       </div>
-      ${voice === 'no'
+      ${game.usesSound
+        ? html`<p class="mt-8 bg-surface rounded-card p-4 text-sm text-muted text-center">
+            👨‍👩‍👧 Bố mẹ đã thu âm ${recorded}/${LETTERS.length} chữ cái.
+            ${voice === 'no' ? ' Máy này không có giọng đọc tiếng Việt nên chữ chưa thu sẽ không có tiếng.' : ' Chữ chưa thu sẽ dùng giọng máy.'}
+            <${Link} to="/thu-am" class="inline-block py-2 px-2 text-accent font-semibold underline">🎙️ Thu âm chữ cái<//>
+          </p>`
+        : voice === 'no'
         ? html`<p class="mt-8 bg-surface rounded-card p-4 text-sm text-muted text-center">
             👨‍👩‍👧 Máy này chưa có giọng đọc tiếng Việt, bố mẹ đọc đề giúp bé nhé. Trên máy tính, mở bằng Microsoft Edge thường sẽ có giọng đọc.
           </p>`
@@ -78,6 +89,8 @@ function Choice({ c, q, state, hinted, onClick }) {
     class=${`rounded-card border-4 min-h-[88px] p-2 font-display text-5xl font-extrabold transition-colors flex items-center justify-center ${look} ${state === 'wrong' ? 'animate-wiggle' : ''}`}
   >${q.type === 'compare'
     ? html`<${ItemGroup} emoji=${c.emoji} count=${c.count} numbered=${hinted} size="text-xl sm:text-4xl" />`
+    : LETTERS.includes(c.label)
+    ? html`<span class="font-letter leading-tight">${c.label}</span>`
     : c.label}</button>`
 }
 
@@ -94,15 +107,25 @@ function Play({ game, level, onReplay }) {
   const finished = idx >= round.length
   const q = round[Math.min(idx, round.length - 1)]
   const hinted = wrong.length > 0
+  useLetterSounds()
+  const canHear = voice !== 'no' || (q.sound && hasRecording(q.sound))
+
+  const ask = () => (q.sound ? playLetter(q.sound) : speakVi(q.say))
 
   useEffect(() => {
-    if (!finished) speakVi(q.say)
+    if (finished) return
+    let alive = true
+    if (q.sound) loadLetterSounds().then(() => alive && ask())
+    else ask()
+    return () => {
+      alive = false
+    }
   }, [idx])
 
   useEffect(
     () => () => {
       clearTimeout(timer.current)
-      stopSpeaking()
+      stopSound()
     },
     []
   )
@@ -111,7 +134,9 @@ function Play({ game, level, onReplay }) {
     if (solved || wrong.includes(value)) return
     if (value !== q.answer) {
       setWrong([...wrong, value])
-      speakVi(`Chưa đúng. ${q.hint}`)
+      if (q.hintSound && hasRecording(q.hintSound)) playLetter(q.hintSound)
+      else if (q.sound) ask()
+      else speakVi(`Chưa đúng. ${q.hint}`)
       return
     }
     const correct = firstTry + (hinted ? 0 : 1)
@@ -119,6 +144,7 @@ function Play({ game, level, onReplay }) {
     setSolved(true)
     setFirstTry(correct)
     setPraise(text)
+    stopSound()
     speakVi(text)
     timer.current = setTimeout(() => {
       if (idx + 1 >= round.length) saveStars(game.id, level, starsFor(correct, round.length))
@@ -153,12 +179,12 @@ function Play({ game, level, onReplay }) {
 
       <div class="flex items-center justify-center gap-3 mb-4">
         <h1 class=${q.type === 'math' ? 'sr-only' : 'font-display text-3xl font-extrabold text-center'}>${q.type === 'math' ? q.say : q.prompt}</h1>
-        ${voice !== 'no'
-          ? html`<button onClick=${() => speakVi(q.say)} aria-label="Đọc lại đề" class="w-12 h-12 shrink-0 rounded-full bg-accent text-2xl">🔊</button>`
+        ${canHear && !q.sound
+          ? html`<button onClick=${ask} aria-label="Đọc lại đề" class="w-12 h-12 shrink-0 rounded-full bg-accent text-2xl">🔊</button>`
           : null}
       </div>
 
-      ${Scene ? html`<${Scene} key=${idx} q=${q} hinted=${hinted} solved=${solved} />` : null}
+      ${Scene ? html`<${Scene} key=${idx} q=${q} hinted=${hinted} solved=${solved} canHear=${canHear} />` : null}
 
       <p class="min-h-[2.5rem] my-3 text-center font-display text-xl font-bold" aria-live="polite">
         ${solved ? html`<span class="text-green-300">${praise} 🎉</span>` : hinted ? html`<span class="text-accent">💡 ${q.hint}</span>` : null}
