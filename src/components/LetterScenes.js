@@ -1,7 +1,5 @@
-import { useState } from 'react'
 import { html } from '../html.js'
-import { LETTER_SOUNDS } from '../utils/letters.js'
-import { playLetter } from '../utils/letterSounds.js'
+import { speakVi } from '../utils/speakVi.js'
 
 export function LetterScene({ q }) {
   return html`<div class="text-center">
@@ -9,18 +7,9 @@ export function LetterScene({ q }) {
   </div>`
 }
 
-// Không có tiếng thì bố mẹ chạm để xem âm cần đọc cho bé.
-export function ListenScene({ q, canHear }) {
-  const [open, setOpen] = useState(false)
-  if (canHear) {
-    return html`<div class="text-center">
-      <button onClick=${() => playLetter(q.answer)} aria-label="Nghe lại chữ" class="w-32 h-32 rounded-full bg-accent text-6xl hover:scale-105 transition-transform">🔊</button>
-    </div>`
-  }
+export function ListenScene({ q }) {
   return html`<div class="text-center">
-    <button onClick=${() => setOpen(!open)} class="bg-surface-2 rounded-card px-6 py-5 text-lg font-semibold">
-      ${open ? html`👨‍👩‍👧 Bố mẹ đọc to: <b class="text-accent">“${LETTER_SOUNDS[q.answer]}”</b>` : '👨‍👩‍👧 Bố mẹ chạm để xem âm cần đọc'}
-    </button>
+    <button onClick=${() => speakVi(q.say)} aria-label="Nghe lại chữ" class="w-32 h-32 rounded-full bg-accent text-6xl hover:scale-105 transition-transform">🔊</button>
   </div>`
 }
 

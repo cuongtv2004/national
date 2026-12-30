@@ -28,13 +28,13 @@ class TestCountriesDataset(unittest.TestCase):
             self.assertIn("cca2", c)
 
 
-class TestLetterSounds(unittest.TestCase):
-    def test_letters_and_audio(self):
-        letters = set("aăâbcdđeêghiklmnoôơpqrstuưvxy")
-        self.assertEqual(len(letters), 29)
-        for letter, src in load("letter-sounds.json").items():
-            self.assertIn(letter, letters)
-            self.assertTrue(src.startswith("data:audio/"), f"{letter}: không phải dữ liệu âm thanh")
+class TestVoice(unittest.TestCase):
+    def test_every_text_has_an_mp3(self):
+        voice = load("voice.json")
+        folder = os.path.join(ROOT, "audio", "vi")
+        self.assertEqual(set(voice.values()), set(os.listdir(folder)))
+        for text, name in voice.items():
+            self.assertGreater(os.path.getsize(os.path.join(folder, name)), 1000, text)
 
 
 class TestVietnameseNames(unittest.TestCase):

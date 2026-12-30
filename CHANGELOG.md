@@ -5,6 +5,15 @@ Toàn bộ thay đổi đáng chú ý của dự án **Cờ Các Nước** đư�
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.15.0] - 2026-12-30
+
+### Thay đổi
+- Các trò cho bé sắp vào lớp 1 đọc đề, gợi ý và lời khen bằng **giọng Google** tạo sẵn (272 file trong `audio/vi/`). Máy nào cũng có tiếng, không còn phụ thuộc giọng đọc của trình duyệt.
+- `scripts/make_voice.py`: tạo file giọng khi thêm câu mới.
+
+### Đã bỏ
+- Trang thu âm chữ cái cho bố mẹ (`/thu-am`) và `data/letter-sounds.json`.
+
 ## [1.14.0] - 2026-12-30
 
 ### Đã thêm

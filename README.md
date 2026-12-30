@@ -5,7 +5,7 @@ Trang web vừa học vừa chơi cho các bạn nhỏ: bé **sắp vào lớp 1
 ## ✨ Tính năng
 
 - 🏠 **Trang chủ**: chọn trò theo góc học (Toán, Chữ cái, Tư duy, Thế giới), đếm tổng số sao của bé.
-- 🎒 **Trò cho bé sắp vào lớp 1** (tự đọc đề bằng tiếng Việt nếu máy có giọng Việt, sai thì gợi ý chứ không trừ điểm):
+- 🎒 **Trò cho bé sắp vào lớp 1** (tự đọc đề bằng tiếng Việt, sai thì gợi ý chứ không trừ điểm):
   - 🍎 **Đếm hình** — đếm đến 5, đến 10, đếm đúng loại, so sánh nhiều hơn/ít hơn.
   - 🐘 **Kéo co với voi** — cộng trừ trong phạm vi 10, mỗi câu đúng kéo voi gần vũng nước hơn.
   - 🔍 **Tìm chữ giống nhau** — nhận mặt chữ, phân biệt chữ dễ nhầm, ghép chữ hoa với chữ thường.
@@ -41,7 +41,8 @@ Toàn bộ chạy bằng **ES Modules + CDN** ngay trong trình duyệt, **khôn
 | Dữ liệu quốc gia | `data/countries.json` (bộ dữ liệu mở mledoze/countries) |
 | Ảnh cờ | flagcdn.com |
 | Ảnh du lịch/ẩm thực/văn hóa | Wikipedia tiếng Việt (tự tìm theo tên) |
-| Phát âm | Web Speech API (có sẵn trong trình duyệt) |
+| Phát âm tiếng Anh | Web Speech API (có sẵn trong trình duyệt) |
+| Đọc tiếng Việt | file mp3 giọng Google trong `audio/vi/` |
 
 ## ▶️ Chạy thử trên máy
 
@@ -82,15 +83,16 @@ national/
 │   ├── images.json             # ảnh đã duyệt cho từng từ khóa du lịch/ẩm thực/văn hóa
 │   ├── details-vi.json         # tên tiếng Việt của ngôn ngữ, tiền tệ + chỗ sửa dữ liệu gốc
 │   ├── continents-vi.json      # châu lục (tên, màu, emoji)
-│   ├── letter-sounds.json     # tiếng đọc chữ cái do bố mẹ thu (ban đầu để trống)
+│   ├── voice.json             # câu đọc tiếng Việt -> tên file trong audio/vi/
 │   ├── twin-flags.json         # các cặp cờ song sinh
 │   └── countries-110m.json     # bản đồ thế giới (TopoJSON)
+├── audio/vi/           # file giọng đọc tiếng Việt
 ├── src/
 │   ├── main.js         # gốc app + định tuyến
 │   ├── data.js         # nạp & ghép dữ liệu
 │   ├── context.js      # cung cấp dữ liệu cho toàn app
 │   ├── components/     # Navbar, FlagCard, HeroSection, Globe, ImageCard, ...
-│   ├── pages/          # Home, LearnGame, Record, World, Map, Gallery, CountryDetail, GamesHub,
+│   ├── pages/          # Home, LearnGame, World, Map, Gallery, CountryDetail, GamesHub,
 │   │                   #   Quiz, MapQuiz, Memory, Collection, TwinFlags
 │   └── utils/          # tìm kiếm không dấu, phát âm, điểm, sưu tập, bản đồ, ảnh wiki
 └── tests/              # test_data.py + test_e2e.py
@@ -123,11 +125,17 @@ Xem [CHANGELOG.md](CHANGELOG.md) để biết các phiên bản và thay đổi.
 
 Sửa `src/utils/learnGames.js`: mỗi trò là một mục trong `LEARN_GAMES`, mỗi màn có tên và hàm `make()` ra câu hỏi. Trang chủ tự hiện trò mới. Kiểu câu hỏi mới thì thêm cách vẽ vào `src/components/LearnScenes.js`.
 
-## 🎙️ Thu âm chữ cái
-
-Mở `/#/thu-am` (có nút dẫn tới từ trò Nghe và chọn chữ), cho phép dùng micro rồi thu từng chữ. Bản thu nằm trong trình duyệt của máy đó. Muốn mọi máy đều nghe được: bấm **Tải file bản thu**, chép đè lên `data/letter-sounds.json` rồi đẩy lên GitHub. Lưu ý repo và trang web là công khai nên ai cũng nghe được giọng này. Chữ chưa thu sẽ dùng giọng máy, nếu máy có giọng tiếng Việt.
-
 Từ và hình của trò Chữ nào đứng đầu nằm trong `src/utils/letters.js`.
+
+## 🔊 Giọng đọc tiếng Việt
+
+Site phát các file có sẵn trong `audio/vi/`, tạo từ giọng Google Dịch. Thêm hoặc sửa câu đọc thì chạy (cần mạng):
+
+```bash
+python scripts/make_voice.py "Câu mới cần đọc"
+```
+
+Câu nào chưa có file sẽ hiện cảnh báo `Chưa có file giọng đọc` trong Console và tạm dùng giọng máy nếu có.
 
 ## ➕ Thêm nội dung cho một quốc gia
 
