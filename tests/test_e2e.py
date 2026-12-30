@@ -30,7 +30,6 @@ ROUTES = [
     ("/#/hoc/tim-chu/1", "h1"),
     ("/#/hoc/nghe-chu/1", "h1"),
     ("/#/hoc/chu-hinh/1", "h1"),
-    ("/#/thu-am", "h1"),
     ("/#/ban-do", "svg, canvas"),
     ("/#/kham-pha", "input"),
     ("/#/quoc-gia/vn", "h1"),

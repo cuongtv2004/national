@@ -1,47 +1,52 @@
-// Đọc đề bằng tiếng Việt cho bé chưa biết chữ.
-// Chỉ đọc khi máy có giọng Việt: giọng nước khác đọc tiếng Việt nghe rất sai.
-import { useEffect, useState } from 'react'
+// Đọc tiếng Việt cho bé chưa biết chữ, bằng file giọng Google tạo sẵn trong audio/vi/.
+// data/voice.json: { "câu cần đọc": "tên file" }. Thêm câu mới bằng scripts/make_voice.py.
+// Câu chưa có file thì dùng giọng máy, nếu máy có giọng Việt.
 import { canSpeak } from './speak.js'
 
-const isVi = (v) => /^vi([-_]|$)/i.test(v.lang)
+let files = null
+let turn = 0 // câu đọc sau luôn thay câu đọc trước
+const player = typeof Audio === 'undefined' ? null : new Audio() // dùng chung một thẻ để iPhone không chặn tiếng
 
-// 'yes' | 'no' | 'unknown' (trình duyệt chưa tải xong danh sách giọng)
-export function viVoiceStatus() {
-  if (!canSpeak) return 'no'
-  const voices = window.speechSynthesis.getVoices()
-  if (!voices.length) return 'unknown'
-  return voices.some(isVi) ? 'yes' : 'no'
-}
+const ready = fetch('./data/voice.json')
+  .then((r) => (r.ok ? r.json() : {}))
+  .catch(() => ({}))
+  .then((d) => {
+    files = d
+  })
 
-export function speakVi(text) {
+function speakWithDevice(text) {
   try {
-    if (viVoiceStatus() === 'no') return
+    if (!canSpeak) return
     const synth = window.speechSynthesis
-    synth.cancel()
+    const voice = synth.getVoices().find((v) => /^vi([-_]|$)/i.test(v.lang))
+    if (!voice) return
     const u = new SpeechSynthesisUtterance(text)
     u.lang = 'vi-VN'
-    const voice = synth.getVoices().find(isVi)
-    if (voice) u.voice = voice
+    u.voice = voice
     u.rate = 0.9
     synth.speak(u)
   } catch {}
 }
 
-export function stopSpeaking() {
-  try {
-    if (canSpeak) window.speechSynthesis.cancel()
-  } catch {}
+function play(text) {
+  if (files[text] && player) {
+    player.src = `./audio/vi/${files[text]}`
+    player.play().catch(() => {}) // trình duyệt chặn tự phát: bé bấm nút loa để nghe
+    return
+  }
+  console.warn('Chưa có file giọng đọc:', text)
+  speakWithDevice(text)
 }
 
-export function useViVoice() {
-  const [status, setStatus] = useState(viVoiceStatus)
-  useEffect(() => {
-    if (!canSpeak) return
-    const synth = window.speechSynthesis
-    const update = () => setStatus(viVoiceStatus())
-    update()
-    synth.addEventListener?.('voiceschanged', update)
-    return () => synth.removeEventListener?.('voiceschanged', update)
-  }, [])
-  return status
+export function speakVi(text) {
+  stopSpeaking()
+  const id = turn
+  if (files) play(text)
+  else ready.then(() => id === turn && play(text))
+}
+
+export function stopSpeaking() {
+  turn++
+  player?.pause()
+  if (canSpeak) window.speechSynthesis.cancel()
 }

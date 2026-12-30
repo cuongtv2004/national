@@ -8,7 +8,6 @@ import { Footer } from './components/Footer.js'
 import { HomePage } from './pages/HomePage.js'
 import { WorldPage } from './pages/WorldPage.js'
 import { LearnGamePage } from './pages/LearnGamePage.js'
-import { RecordPage } from './pages/RecordPage.js'
 import { GalleryPage } from './pages/GalleryPage.js'
 import { CountryDetailPage } from './pages/CountryDetailPage.js'
 import { QuizPage } from './pages/QuizPage.js'
@@ -31,7 +30,6 @@ function App() {
               <${Route} path="/" element=${html`<${HomePage} />`} />
               <${Route} path="/hoc/:gameId" element=${html`<${LearnGamePage} />`} />
               <${Route} path="/hoc/:gameId/:level" element=${html`<${LearnGamePage} />`} />
-              <${Route} path="/thu-am" element=${html`<${RecordPage} />`} />
               <${Route} path="/the-gioi" element=${html`<${WorldPage} />`} />
               <${Route} path="/ban-do" element=${html`<${MapPage} />`} />
               <${Route} path="/kham-pha" element=${html`<${GalleryPage} />`} />

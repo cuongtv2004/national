@@ -1,6 +1,5 @@
 // Các trò cho bé sắp vào lớp 1: thông tin trò, các màn và cách ra câu hỏi.
 // Mỗi câu hỏi: { key, type, prompt, say, hint, choices: [{ value, ... }], answer, ...dữ liệu để vẽ }
-//   sound: chữ cái phát tiếng thay cho say · hintSound: chữ cái phát tiếng khi bé chọn sai
 //   prompt: chữ trên màn hình · say: câu được đọc to · hint: gợi ý khi bé chọn sai
 import { shuffle, sample } from './shuffle.js'
 import { LETTERS, LETTER_SOUNDS, LOOK_ALIKE, WORDS, looksAlike, soundsAlike } from './letters.js'
@@ -175,7 +174,6 @@ function upperCaseQuestion() {
     prompt: 'Chữ thường nào đi với chữ hoa này?',
     say: 'Chữ thường nào đi với chữ hoa này?',
     hint: `Đây là chữ “${LETTER_SOUNDS[answer]}” nhé!`,
-    hintSound: answer,
     shown: answer.toLocaleUpperCase('vi'),
     choices: letterChoices(answer, others),
     answer,
@@ -189,9 +187,7 @@ function listenQuestion(letters) {
     type: 'listen',
     prompt: 'Nghe rồi chọn chữ',
     say: LETTER_SOUNDS[answer],
-    sound: answer,
     hint: 'Nghe lại rồi chọn chữ khác nhé!',
-    hintSound: answer,
     choices: letterChoices(answer, letters.filter((l) => l !== answer && !soundsAlike(l, answer))),
     answer,
   }
@@ -205,7 +201,6 @@ function wordQuestion(letters) {
     prompt: 'Chữ nào đứng đầu?',
     say: `${word}. Chữ nào đứng đầu?`,
     hint: `“${word}” bắt đầu bằng âm “${LETTER_SOUNDS[letter]}”`,
-    hintSound: letter,
     word,
     emoji,
     choices: letterChoices(letter, letters.filter((l) => l !== letter && !soundsAlike(l, letter))),
@@ -271,7 +266,6 @@ export const LEARN_GAMES = [
     title: 'Nghe và chọn chữ',
     desc: 'Nghe đọc rồi chọn đúng chữ',
     color: '#F472B6',
-    usesSound: true,
     levels: [
       { name: 'a, o, e và bạn bè', icon: 'a o e', make: () => listenQuestion(['a', 'o', 'ô', 'ơ', 'e', 'ê']) },
       { name: 'i, u và bạn bè', icon: 'i u ư', make: () => listenQuestion(['i', 'u', 'ư', 'ă', 'â', 'y']) },
@@ -287,7 +281,6 @@ export const LEARN_GAMES = [
     title: 'Chữ nào đứng đầu',
     desc: 'Nhìn hình, tìm chữ đầu tiên',
     color: '#34D399',
-    usesSound: true,
     levels: [
       { name: 'Bò, cá, mèo', icon: '🐄🐟🐱', make: () => wordQuestion(['o', 'ô', 'e', 'b', 'c', 'm', 'h']) },
       { name: 'Gà, lê, voi', icon: '🐔🍐🐘', make: () => wordQuestion(['d', 'đ', 'g', 'k', 'l', 'n', 't', 'v']) },
