@@ -1,67 +1,63 @@
-import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { html } from '../html.js'
-import { useCountries } from '../context.js'
-import { HeroSection } from '../components/HeroSection.js'
-import { ContinentGrid } from '../components/ContinentGrid.js'
-import { FlagCard } from '../components/FlagCard.js'
-import { Spinner, ErrorBox } from '../components/Spinner.js'
+import { CORNERS, LEARN_GAMES } from '../utils/learnGames.js'
+import { getStars, sumStars, totalStars } from '../utils/learnProgress.js'
 
-const FEATURED = ['VN', 'JP', 'FR', 'BR', 'US', 'EG']
+const WORLD = [
+  { to: '/the-gioi', icon: '🌍', title: 'Các nước', desc: 'Lá cờ bí ẩn và năm châu', color: '#4ADE80' },
+  { to: '/ban-do', icon: '🗺️', title: 'Bản đồ', desc: 'Xoay quả địa cầu', color: '#38BDF8' },
+  { to: '/thu-thach', icon: '🚩', title: 'Trò chơi cờ', desc: 'Đoán cờ, lật thẻ, lái xe', color: '#FB7185' },
+]
 
-// Chọn 1 nước "bí ẩn" theo ngày (deterministic) — cùng 1 ngày mọi người thấy như nhau.
-function dailyIndex(len) {
-  const d = new Date()
-  const seed = d.getFullYear() * 1000 + d.getMonth() * 50 + d.getDate()
-  return len ? seed % len : 0
+function Tile({ to, icon, title, desc, color, stars, maxStars }) {
+  return html`<${Link}
+    to=${to}
+    class="flex sm:flex-col items-center gap-4 sm:gap-1 rounded-card p-5 sm:p-6 sm:text-center text-ground hover:scale-105 transition-transform shadow-lg"
+    style=${`background-color:${color}`}
+  >
+    <span class="text-6xl leading-tight" aria-hidden="true">${icon}</span>
+    <span>
+      <span class="block font-display text-2xl font-extrabold leading-tight">${title}</span>
+      <span class="block font-medium mt-1">${desc}</span>
+      ${maxStars ? html`<span class="inline-block mt-2 bg-ground text-ink text-sm font-semibold rounded-full px-3 py-1">⭐ ${stars}/${maxStars}</span>` : null}
+    </span>
+  <//>`
+}
+
+function Corner({ icon, title, children }) {
+  return html`<section class="mt-8">
+    <h2 class="font-display text-2xl font-extrabold mb-3">${icon} ${title}</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${children}</div>
+  </section>`
 }
 
 export function HomePage() {
-  const { countries, continents, loading, error } = useCountries()
-
-  const featured = useMemo(
-    () => FEATURED.map((code) => countries.find((c) => c.code === code)).filter(Boolean),
-    [countries]
-  )
-
-  const counts = useMemo(() => {
-    const m = {}
-    for (const c of countries) m[c.continent] = (m[c.continent] || 0) + 1
-    return m
-  }, [countries])
-
-  const mystery = useMemo(() => {
-    if (!countries.length) return null
-    // ưu tiên các nước có cờ rõ ràng; chọn theo ngày
-    return countries[dailyIndex(countries.length)]
-  }, [countries])
-
-  if (loading) return html`<${Spinner} label="Đang chuẩn bị những lá cờ..." />`
-  if (error) return html`<${ErrorBox} message=${error} />`
-
+  const total = totalStars()
   return html`
-    <div>
-      <${HeroSection} mysteryCountry=${mystery} />
-
-      <section class="max-w-6xl mx-auto px-4 py-10">
-        <h2 class="font-display text-3xl font-extrabold mb-6 text-center">Những lá cờ nổi bật ⭐</h2>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4">
-          ${featured.map((c) => html`<${FlagCard} key=${c.code} country=${c} />`)}
-        </div>
-      </section>
-
-      <${ContinentGrid} continents=${continents} counts=${counts} />
-
-      <section class="max-w-6xl mx-auto px-4 pb-12">
-        <${Link}
-          to="/co-song-sinh"
-          class="block bg-surface rounded-card border border-white/10 hover:border-accent/50 transition-colors p-6 text-center"
-        >
-          <div class="text-4xl mb-2" aria-hidden="true">👀</div>
-          <div class="font-display text-2xl font-extrabold">Cờ song sinh</div>
-          <p class="text-muted mt-1">Những lá cờ trông giống nhau đến bất ngờ — và cách phân biệt!</p>
-        <//>
-      </section>
+    <div class="max-w-5xl mx-auto px-4 pt-10 pb-4">
+      <div class="text-center">
+        <h1 class="font-display text-4xl sm:text-5xl font-extrabold">Hôm nay bé <span class="text-accent">chơi gì</span>?</h1>
+        ${total ? html`<p class="mt-2 font-display text-xl font-bold">Bé đã có ⭐ ${total} sao</p>` : null}
+      </div>
+      ${CORNERS.map(
+        (c) => html`<${Corner} key=${c.id} icon=${c.icon} title=${c.title}>
+          ${LEARN_GAMES.filter((g) => g.corner === c.id).map(
+            (g) => html`<${Tile}
+              key=${g.id}
+              to=${`/hoc/${g.id}`}
+              icon=${g.icon}
+              title=${g.title}
+              desc=${g.desc}
+              color=${g.color}
+              stars=${sumStars(getStars(g.id))}
+              maxStars=${g.levels.length * 3}
+            />`
+          )}
+        <//>`
+      )}
+      <${Corner} icon="🌍" title="Thế giới">
+        ${WORLD.map((w) => html`<${Tile} key=${w.to} ...${w} />`)}
+      <//>
     </div>
   `
 }

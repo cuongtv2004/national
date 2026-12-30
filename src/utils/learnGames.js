@@ -1,0 +1,213 @@
+// Các trò cho bé sắp vào lớp 1: thông tin trò, các màn và cách ra câu hỏi.
+// Mỗi câu hỏi: { key, type, prompt, say, hint, choices: [{ value, ... }], answer, ...dữ liệu để vẽ }
+//   prompt: chữ trên màn hình · say: câu được đọc to · hint: gợi ý khi bé chọn sai
+import { shuffle, sample } from './shuffle.js'
+
+export const QUESTIONS_PER_LEVEL = 8
+
+const THINGS = [
+  { emoji: '🍎', name: 'quả táo' },
+  { emoji: '🐟', name: 'con cá' },
+  { emoji: '⭐', name: 'ngôi sao' },
+  { emoji: '🚗', name: 'chiếc ô tô' },
+  { emoji: '🎈', name: 'quả bóng bay' },
+  { emoji: '🐥', name: 'chú gà con' },
+  { emoji: '🌸', name: 'bông hoa' },
+  { emoji: '🦋', name: 'con bướm' },
+]
+
+const PATTERN_SETS = [
+  ['🔴', '🔵', '🟡', '🟢'],
+  ['🍎', '🍌', '🍇', '🍊'],
+  ['🐶', '🐱', '🐰', '🐸'],
+  ['🚗', '🚲', '🚀', '⛵'],
+  ['⭐', '🌙', '🌸', '🍀'],
+]
+
+const rand = (min, max) => min + Math.floor(Math.random() * (max - min + 1))
+const pick = (arr) => arr[rand(0, arr.length - 1)]
+
+// Đáp án + các số gần đó trong khoảng [min, max], xếp từ bé đến lớn.
+function numberChoices(answer, min, max, count = 4) {
+  const near = []
+  for (let n = Math.max(min, answer - 3); n <= Math.min(max, answer + 3); n++) {
+    if (n !== answer) near.push(n)
+  }
+  return [answer, ...sample(near, count - 1)].sort((a, b) => a - b).map((n) => ({ value: n, label: String(n) }))
+}
+
+// --- Đếm hình ---
+function countQuestion(min, max, mixed = false) {
+  const n = rand(min, max)
+  const [thing, other] = sample(THINGS, 2)
+  const items = Array(n).fill(thing.emoji)
+  if (mixed) items.push(...Array(rand(2, 4)).fill(other.emoji))
+  const prompt = `Có mấy ${thing.name}?`
+  return {
+    key: `n${n}`,
+    type: 'count',
+    prompt,
+    say: prompt,
+    hint: 'Cùng đếm theo số nhé!',
+    items: shuffle(items),
+    target: thing.emoji,
+    choices: numberChoices(n, 1, Math.max(max, 5)),
+    answer: n,
+  }
+}
+
+function compareQuestion() {
+  const more = Math.random() < 0.5
+  const a = rand(1, 10)
+  let b = rand(1, 9)
+  if (b >= a) b += 1 // luôn khác a
+  const [x, y] = sample(THINGS, 2)
+  const prompt = more ? 'Bên nào nhiều hơn?' : 'Bên nào ít hơn?'
+  return {
+    key: `${more}${a}-${b}`,
+    type: 'compare',
+    prompt,
+    say: prompt,
+    hint: 'Đếm từng bên rồi so sánh nhé!',
+    choices: [
+      { value: 'left', emoji: x.emoji, name: x.name, count: a },
+      { value: 'right', emoji: y.emoji, name: y.name, count: b },
+    ],
+    answer: a > b === more ? 'left' : 'right',
+  }
+}
+
+// --- Kéo co: cộng, trừ ---
+function mathQuestion(op, max, showItems) {
+  let a, b
+  if (op === '+') {
+    a = rand(1, max - 1)
+    b = rand(1, max - a)
+  } else {
+    a = rand(2, max)
+    b = rand(1, a - 1)
+  }
+  const answer = op === '+' ? a + b : a - b
+  return {
+    key: `${a}${op}${b}`,
+    type: 'math',
+    prompt: `${a} ${op === '+' ? '+' : '−'} ${b} = ?`,
+    say: `${a} ${op === '+' ? 'cộng' : 'trừ'} ${b} bằng mấy?`,
+    hint: op === '+' ? 'Gộp hai nhóm lại rồi đếm nhé!' : 'Bỏ hình bị gạch, đếm số còn lại nhé!',
+    a,
+    b,
+    op,
+    showItems,
+    emoji: pick(THINGS).emoji,
+    choices: numberChoices(answer, 0, max),
+    answer,
+  }
+}
+
+// --- Tìm quy luật ---
+function patternQuestion(templates) {
+  const template = pick(templates)
+  const set = shuffle(pick(PATTERN_SETS))
+  const period = template.length
+  const shown = rand(period * 2 - 1, period === 2 ? 5 : 7)
+  const at = (i) => set[template[i % period]]
+  const answer = at(shown)
+  const used = [...new Set(template)].map((i) => set[i])
+  const options = used.length >= 3 ? used : [...used, set[3]]
+  return {
+    key: `${template.join('')}${set.join('')}${shown}`,
+    type: 'pattern',
+    prompt: 'Hình nào tiếp theo?',
+    say: 'Hình nào tiếp theo?',
+    hint: 'Nhìn các nhóm hình lặp lại nhé!',
+    cells: Array.from({ length: shown }, (_, i) => at(i)),
+    period,
+    choices: shuffle(options).map((e) => ({ value: e, label: e })),
+    answer,
+  }
+}
+
+function numberPatternQuestion() {
+  const step = pick([1, 1, 2, -1])
+  const start = step > 0 ? rand(1, step === 1 ? 6 : 3) : rand(5, 10)
+  const cells = Array.from({ length: 4 }, (_, i) => start + i * step)
+  const answer = start + 4 * step
+  return {
+    key: `${start}/${step}`,
+    type: 'pattern',
+    prompt: 'Số nào tiếp theo?',
+    say: 'Số nào tiếp theo?',
+    hint: step > 0 ? `Mỗi lần thêm ${step} nhé!` : 'Mỗi lần bớt 1 nhé!',
+    cells: cells.map(String),
+    choices: numberChoices(answer, 0, 12),
+    answer,
+  }
+}
+
+export const CORNERS = [
+  { id: 'toan', icon: '🔢', title: 'Toán' },
+  { id: 'tu-duy', icon: '🧩', title: 'Tư duy' },
+]
+
+export const LEARN_GAMES = [
+  {
+    id: 'dem-hinh',
+    corner: 'toan',
+    icon: '🍎',
+    title: 'Đếm hình',
+    desc: 'Đếm xem có mấy hình',
+    color: '#F97316',
+    levels: [
+      { name: 'Đếm đến 5', icon: '🖐️', make: () => countQuestion(1, 5) },
+      { name: 'Đếm đến 10', icon: '🔟', make: () => countQuestion(4, 10) },
+      { name: 'Đếm đúng loại', icon: '🔎', make: () => countQuestion(2, 7, true) },
+      { name: 'Nhiều hơn, ít hơn', icon: '⚖️', make: compareQuestion },
+    ],
+  },
+  {
+    id: 'keo-co',
+    corner: 'toan',
+    icon: '🐘',
+    title: 'Kéo co với voi',
+    desc: 'Cộng trừ đúng để kéo thắng voi',
+    color: '#22A6B3',
+    levels: [
+      { name: 'Cộng đến 5', icon: '➕', make: () => mathQuestion('+', 5, true) },
+      { name: 'Trừ trong 5', icon: '➖', make: () => mathQuestion('-', 5, true) },
+      { name: 'Cộng đến 10', icon: '➕', make: () => mathQuestion('+', 10, false) },
+      { name: 'Trừ trong 10', icon: '➖', make: () => mathQuestion('-', 10, false) },
+      { name: 'Cộng trừ đến 10', icon: '👑', make: () => mathQuestion(pick(['+', '-']), 10, false) },
+    ],
+  },
+  {
+    id: 'quy-luat',
+    corner: 'tu-duy',
+    icon: '🚂',
+    title: 'Tìm quy luật',
+    desc: 'Toa tàu tiếp theo chở gì nhỉ?',
+    color: '#A78BFA',
+    levels: [
+      { name: 'Hai hình', icon: '🔴🔵', make: () => patternQuestion([[0, 1]]) },
+      { name: 'Hình đi đôi', icon: '🍎🍎🍌', make: () => patternQuestion([[0, 0, 1], [0, 1, 1]]) },
+      { name: 'Ba hình', icon: '🐶🐱🐰', make: () => patternQuestion([[0, 1, 2]]) },
+      { name: 'Dãy số', icon: '1️⃣2️⃣3️⃣', make: numberPatternQuestion },
+    ],
+  },
+]
+
+// Ra đủ câu cho một màn: ưu tiên câu chưa gặp, và không để hai câu liền nhau trùng nhau.
+export function makeRound(level) {
+  const round = []
+  const seen = new Set()
+  while (round.length < QUESTIONS_PER_LEVEL) {
+    let q
+    for (let i = 0; i < 40; i++) {
+      q = level.make()
+      if (!seen.has(q.key)) break
+    }
+    if (round.length && round[round.length - 1].key === q.key) continue
+    seen.add(q.key)
+    round.push(q)
+  }
+  return round
+}

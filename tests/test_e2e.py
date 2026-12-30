@@ -22,6 +22,11 @@ except Exception:
 # (đường dẫn hash, selector kỳ vọng)
 ROUTES = [
     ("/", "h1"),
+    ("/#/the-gioi", "h1"),
+    ("/#/hoc/dem-hinh", "a[href*='dem-hinh/']"),
+    ("/#/hoc/dem-hinh/1", "h1"),
+    ("/#/hoc/keo-co/1", "h1"),
+    ("/#/hoc/quy-luat/1", "h1"),
     ("/#/ban-do", "svg, canvas"),
     ("/#/kham-pha", "input"),
     ("/#/quoc-gia/vn", "h1"),
